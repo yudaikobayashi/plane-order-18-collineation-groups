@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={The order of the collineation group of a projective plane of order 18},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; preprint, not peer reviewed}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Fix}{\operatorname{Fix}}
+
+\title{The order of the collineation group of a projective plane of order $18$}
+\author{Yudai Kobayashi}
+\date{Draft, \today}
+
+\setlength{\emergencystretch}{3em}\setlist{topsep=2pt,partopsep=0pt}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be the full collineation group of a projective plane of order $18$, if one exists.
+We show that $|G| = 3^a m$ with $m \in \{1, 5, 7, 19, 49, 343\}$.
+The proof combines Hughes' theorem that such a plane has no collineation of even order, the Feit--Thompson theorem, Bruck's bound on subplanes, Gordon's verification of the prime power conjecture for abelian planar difference sets of small order, and the author's computer-assisted exclusion of collineations of order $17$; everything else is elementary counting.
+We also show that a collineation of order $15$ cannot have its cube and its fifth power fixing the same subplane of order $3$.
+\end{abstract}
+
+\section{Introduction}
+
+A projective plane of order $n$ has $n^2+n+1$ points and as many lines, $n+1$ points on every line and $n+1$ lines through every point.
+No plane of non-prime-power order is known. Order $6$ is excluded by the Bruck--Ryser theorem, order $10$ by a large computation \cite{LTS89}; order $12$ is the first open case, and $18 = 3^2+3^2$ is the first open order $n \equiv 2 \pmod 4$.
+
+For order $10$, before the plane itself was excluded, the possible collineation groups were narrowed down step by step (Whitesides \cite{Whi79} and others); for order $12$ see Janko and van Trung \cite{JvT}. We do the same for order $18$.
+
+\begin{theorem}\label{thm:main}
+Let $\Pi$ be a projective plane of order $18$ and $G$ a group of collineations of $\Pi$. Then $|G| = 3^a m$ with $a \ge 0$ and $m \in \{1, 5, 7, 19, 49, 343\}$.
+\end{theorem}
+
+Theorem~\ref{thm:main} uses the exclusion of collineations of order $17$ from \cite{K17}, which is computer-assisted, not peer reviewed, and holds under the assumptions stated there. Without it, the same argument gives the statement with $17$ allowed as an additional factor of $m$ (see Remark~\ref{rem:17}).
+
+The remaining open questions are listed in Section~\ref{sec:open}. Section~\ref{sec:15} contains a partial result on elements of order $15$.
+
+\paragraph{Results used.}
+\begin{enumerate}[label=(R\arabic*)]
+\item\label{R:Hughes} (Hughes \cite{Hug57}) A projective plane of order $n \equiv 2 \pmod 4$, $n > 2$, has no collineation of even order.
+\item\label{R:FT} (Feit--Thompson \cite{FT63}) Groups of odd order are solvable; hence they have Hall $\pi$-subgroups for every set $\pi$ of primes.
+\item\label{R:Bruck} (Bruck \cite{Bru55}) A proper subplane of order $m$ of a plane of order $n$ satisfies $n = m^2$ or $n \ge m^2 + m$. For $n = 18$: $m \le 3$.
+\item\label{R:Gordon} (Gordon \cite{Gor94}) There is no abelian planar difference set of order $n$ for $n < 2\,000\,000$ unless $n$ is a prime power. Equivalently, no abelian group acts regularly on the points of a plane of order $18$.
+\item\label{R:17} (\cite{K17}, computer-assisted) A plane of order $18$ has no collineation of order $17$.
+\end{enumerate}
+
+\section{Fixed structures of elements of prime order}\label{sec:fixed}
+
+Let $\sigma$ be a collineation of prime order $p$ of a plane $\Pi$ of order $n = 18$. Its non-fixed points and lines lie in orbits of size $p$. Hence
+\begin{equation}\label{eq:cong}
+f \equiv n^2+n+1 = 343 \pmod p,\qquad
+|\{\text{fixed points on a fixed line}\}| \equiv n+1 = 19 \pmod p,
+\end{equation}
+where $f$ is the number of fixed points, and dually.
+The fixed points and lines form a closed configuration: the join of two fixed points and the meet of two fixed lines are fixed. In particular, if $\Fix(\sigma)$ contains a quadrangle (four points, no three collinear), it is a subplane, of order $m \le 3$ by \ref{R:Bruck}.
+
+If a fixed point $P$ lies on all $19$ fixed lines through it, $\sigma$ is a central collineation with centre $P$, so $p$ divides $n = 18$ (elation) or $n - 1 = 17$ (homology) \cite{HP73}; for $p \ne 3, 17$ this is impossible. Dually for a line all of whose points are fixed.
+
+\begin{lemma}\label{lem:quad}
+A set $F$ of points containing no quadrangle and not contained in a line satisfies $F \subseteq \ell \cup \{Q\}$ for some line $\ell$ and point $Q$.
+\end{lemma}
+\begin{proof}
+Take non-collinear $A, B, C \in F$. For $D \in F$, some three of $A, B, C, D$ are collinear, so $D \in AB \cup BC \cup CA$. If $D \in AB \setminus \{A, B\}$ and $E \in AC \setminus \{A, C\}$, then $B, C, D, E$ is a quadrangle: $B,C,D$ collinear would give $D = AB \cap BC = B$; $B, D, E$ collinear would give $E \in AB$, so $E = A$; the other two cases are symmetric. So all points of $F$ other than $A, B, C$ lie on one of the three lines, say $AB$, and $F \subseteq AB \cup \{C\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+For a collineation $\sigma$ of prime order $p$ of a plane of order $18$:
+\begin{enumerate}[label=(\alph*)]
+\item $p \in \{3, 5, 7, 19\}$;
+\item $p = 19$: $\Fix(\sigma)$ is an antiflag $(P, \ell)$, $P \notin \ell$;
+\item $p = 7$: $\sigma$ fixes no point and no line;
+\item $p = 5$: $\Fix(\sigma)$ is a subplane of order $3$;
+\item $p = 3$: $f \equiv 1 \pmod 3$, and either $\Fix(\sigma)$ is a subplane of order $3$, or its fixed points lie on a line plus at most one further point.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$p = 2$ is excluded by \ref{R:Hughes} and $p = 17$ by \ref{R:17}.
+
+Suppose $\sigma$ fixes a point $P$. The number $r$ of fixed lines through $P$ satisfies $r \equiv 19 \pmod p$; if $r = 19$ then $p \in \{3, 17\}$ as above. If $p \ge 5$ and $r \ge 2$, and two fixed lines through $P$ carry at least $3$ fixed points each, then $\Fix(\sigma)$ contains a quadrangle and is a subplane of order $m \le 3$, with $m + 1 \equiv 19 \pmod p$.
+
+$p \ge 23$. Then $r \equiv 19 \pmod p$ forces $r = 19$, impossible. So $\sigma$ fixes no point, and $343 \equiv 0 \pmod p$, so $p = 7$, a contradiction.
+
+$p = 11$ and $p = 13$. Here $r = 8$, resp.\ $6$, and likewise every fixed line carries $8$, resp.\ $6$, fixed points. So a fixed point gives a quadrangle and a subplane of order $7$, resp.\ $5$, contrary to $m \le 3$. Hence $f = 0$; but $343 \equiv 2 \pmod{11}$ and $343 \equiv 5 \pmod{13}$.
+
+$p = 19$. $f \equiv 1$, so there is a fixed point $P$, and $r \equiv 0 \pmod{19}$ with $r \ne 19$ gives $r = 0$. Dually there is a fixed line, and it carries no fixed point. If $P \ne P'$ were both fixed, the line $PP'$ would be fixed. So $f = 1$, and dually there is exactly one fixed line $\ell$, with $P \notin \ell$.
+
+$p = 7$. If $P$ is fixed, $r \equiv 5 \pmod 7$, so $r = 5$ or $12$, and every fixed line through $P$ carries $5$ or $12$ fixed points. This gives a subplane of order $m$ with $m + 1 \equiv 5 \pmod 7$, so $m \ge 4$, contrary to $m \le 3$. So $f = 0$, and dually.
+
+$p = 5$. $f \equiv 3$, so $P$ fixed exists; $r \in \{4, 9, 14\}$ and fixed lines through $P$ carry $\ge 4$ fixed points. So $\Fix(\sigma)$ is a subplane of order $m \le 3$ with $m \equiv 3 \pmod 5$: $m = 3$.
+
+$p = 3$. $f \equiv 343 \equiv 1 \pmod 3$. If $\Fix(\sigma)$ contains a quadrangle it is a subplane of order $m \le 3$ with $m + 1 \equiv 1 \pmod 3$, so $m = 3$. Otherwise Lemma~\ref{lem:quad} applies (or all fixed points are collinear).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+By \ref{R:Hughes}, $|G|$ is odd, so $G$ is solvable \ref{R:FT}. By Proposition~\ref{prop:fixed}(a), $|G| = 3^a 5^b 7^c 19^d$.
+
+\begin{lemma}\label{lem:sylow}
+$d \le 1$, $b \le 1$, $c \le 3$.
+\end{lemma}
+\begin{proof}
+$d \le 1$: a group $S$ of order $19^2$ is abelian. Let $\sigma \in S$ have order $19$, with $\Fix(\sigma) = (P, \ell)$. $S$ commutes with $\sigma$, so it fixes $P$ and acts on the $19$ lines through $P$. The kernel of this action has order at least $19^2 / 19$, so it contains an element of order $19$ fixing all lines through $P$, a central collineation of order $19$, impossible.
+
+$b \le 1$: a group $S$ of order $25$ is abelian. For $\sigma \in S$ of order $5$, $S$ preserves the subplane $\pi_0 = \Fix(\sigma)$ of order $3$, and acts on it through $\mathrm{Aut}(\pi_0) = \mathrm{PGL}(3,3)$ (the plane of order $3$ is Desarguesian), of order $5616 = 2^4 3^3 13$, prime to $5$. So $S$ fixes $\pi_0$ pointwise, and every non-identity element of $S$ has $\Fix = \pi_0$ exactly (Proposition~\ref{prop:fixed}(d)). Then $S$ acts semiregularly on the $343 - 13 = 330$ points outside $\pi_0$, and $25 \nmid 330$.
+
+$c \le 3$: by Proposition~\ref{prop:fixed}(c), a Sylow $7$-subgroup acts semiregularly on the $343 = 7^3$ points.
+\end{proof}
+
+\begin{lemma}\label{lem:hall}
+$G$ has no subgroup of order $5 \cdot 7$, $5 \cdot 19$ or $7 \cdot 19$; more precisely, a Hall $\{5,7\}$-, $\{5,19\}$- or $\{7,19\}$-subgroup is a group of prime power order.
+\end{lemma}
+\begin{proof}
+We first exclude elements of order $35$, $95$ and $133$. Let $\sigma_p$ denote a collineation of order $p$ commuting with $\sigma_q$; then $\sigma_q$ preserves $\Fix(\sigma_p)$.
+\begin{itemize}
+\item $95$: $\sigma_{19}$ preserves $\Fix(\sigma_5)$, $13$ points, with orbits of size $1$ or $19$; so it fixes $13$ points, contrary to Proposition~\ref{prop:fixed}(b).
+\item $35$: $\sigma_7$ acts without fixed points on the $13$ points of $\Fix(\sigma_5)$, but $7 \nmid 13$.
+\item $133$: $\sigma_7$ fixes the unique fixed point of $\sigma_{19}$.
+\end{itemize}
+$\{5,19\}$: $b, d \le 1$, and a group of order $95$ is cyclic ($5 \nmid 18$).
+
+$\{5,7\}$: in a group $H$ of order $5 \cdot 7^c$ the number of Sylow $5$-subgroups divides $7^c$ and is $\equiv 1 \pmod 5$; as $7, 49, 343 \equiv 2, 4, 3 \pmod 5$, it is $1$. So $C_5 \trianglelefteq H$, and an element of order $7$ centralizes it ($|\mathrm{Aut}(C_5)| = 4$), giving an element of order $35$.
+
+$\{7,19\}$: in $H$ of order $19 \cdot 7^c$ the number of Sylow $19$-subgroups divides $7^c$ and is $\equiv 1 \pmod{19}$; since $7, 49 \equiv 7, 11$ and $343 \equiv 1 \pmod{19}$, it is $1$ or $343$. If it is $1$, an element of order $7$ centralizes $C_{19}$ ($7 \nmid 18$), giving $133$. If it is $343$, then $c = 3$, the $343 \cdot 18$ elements of order $19$ leave exactly $343$ elements, which form the unique Sylow $7$-subgroup $N$, normal of order $343$. By Proposition~\ref{prop:fixed}(c), $N$ acts regularly on the $343$ points. An element $\sigma$ of order $19$ has $C_N(\sigma) = 1$ (else an element of order $133$), so it induces an automorphism of order $19$ of $N$. Among the five groups of order $7^3$, only $C_7^3$ has an automorphism of order $19$: $|\mathrm{Aut}(C_{343})| = 294$, $|\mathrm{Aut}(C_{49} \times C_7)| = 2^2 3^2 7^3$, and the automorphism groups of the two non-abelian groups of order $7^3$ have order dividing $7^3 \cdot |\mathrm{GL}(2,7)| = 7^3 \cdot 2016$, while $19 \mid 7^3 - 1 = 342$ divides $|\mathrm{GL}(3,7)|$. So $N \cong C_7^3$ is an abelian group acting regularly on the points, contrary to \ref{R:Gordon}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:sylow} and~\ref{lem:hall}, the Hall $\{5,7,19\}$-subgroup of $G$ has order $5^b 7^c 19^d$ with $b, d \le 1$, $c \le 3$, and no two of $5$, $7$, $19$ both divide it. Hence $m = 5^b 7^c 19^d \in \{1, 5, 7, 49, 343, 19\}$.
+\end{proof}
+
+\begin{remark}\label{rem:17}
+Without \ref{R:17}, Proposition~\ref{prop:fixed} gives for $p = 17$: $f \equiv 3 \pmod{17}$, and $\Fix(\sigma)$ is a triangle or a line together with a point outside it; the rest of the argument is unchanged except that $17$ must be added as a possible prime factor.
+\end{remark}
+
+\begin{remark}
+Elements of order $57$ and $21$ do not exist either. For $57$: $\sigma_3$ fixes the fixed line $\ell$ of $\sigma_{19}$ and, commuting with $\sigma_{19}$, has a $\sigma_{19}$-invariant set of fixed points on $\ell$, so none or all $19$; by \eqref{eq:cong} not none, and if all then $\sigma_3$ is an elation with axis $\ell$ that fixes $P \notin \ell$, impossible. For $21$: $\sigma_7$ acts without fixed points on $\Fix(\sigma_3)$, so $7 \mid f$ and $f \equiv 1 \pmod 3$ give $f = 7$ (as $f \le 20$ outside the subplane case, and $13$ is not divisible by $7$). By Lemma~\ref{lem:quad} some line carries at least $6$ of these $7$ points; it is unique, so $\sigma_7$ fixes it, a contradiction. The non-abelian groups $7 \rtimes 3$ and $19 \rtimes 3$ are not excluded.
+\end{remark}
+
+\section{Elements of order 15}\label{sec:15}
+
+Let $g$ have order $15$, $h = g^3$ (order $5$), $t = g^5$ (order $3$). By Proposition~\ref{prop:fixed}(d), $\pi_0 = \Fix(h)$ is a subplane of order $3$, and $t$ preserves it.
+
+\begin{proposition}\label{prop:15A}
+$\Fix(t) \ne \pi_0$.
+\end{proposition}
+\begin{proof}
+Suppose $\Fix(t) = \pi_0$. Then every point and line outside $\pi_0$ has trivial stabiliser in $\langle g \rangle$, so all orbits outside $\pi_0$ have size $15$.
+A point outside $\pi_0$ lies on at most one line of $\pi_0$. Each line $L$ of $\pi_0$ has $19 - 4 = 15$ further points, one orbit $O_L$; the remaining $330 - 13 \cdot 15 = 135$ points (on no line of $\pi_0$) form $9$ \emph{off} orbits. Dually, the $15$ lines through a point $P$ of $\pi_0$ that are not lines of $\pi_0$ form one orbit $l_P$, and the $135$ lines missing $\pi_0$ form $9$ off line orbits.
+
+Let $c_{ij}$ be the number of points of point orbit $i$ on a line of line orbit $j$, and $d_{ij}$ the number of lines of orbit $j$ through a point of orbit $i$; for orbits of equal size, $c_{ij} = d_{ij}$. Counting the points $y \in O_k$ on the lines through a point $x \in O_i$ gives the standard equation
+\begin{equation}\label{eq:om}
+\sum_j d_{ij} c_{kj} = |O_k| + 18\,\delta_{ik}.
+\end{equation}
+An off point $x$ lies on the $13$ lines $xP$, $P \in \pi_0$, one in each orbit $l_P$, and on $6$ lines missing $\pi_0$; it lies on no line of $\pi_0$. So $c(\text{off}_i, l_P) = d(\text{off}_i, l_P) = 1$, and the $9 \times 9$ block $B$ (off points $\times$ off lines) has row sums $6$.
+Now \eqref{eq:om} for off orbits $i, k$ reads
+\[
+13 + \sum_j B_{ij}^2 = 15 + 18 = 33, \qquad 13 + \sum_j B_{ij} B_{kj} = 15 \quad (i \ne k).
+\]
+A row of non-negative integers with sum $6$ and sum of squares $20$ is $\{4, 2, 0^7\}$. The inner product of two such rows is a sum of products of entries in $\{2,4\}$, hence divisible by $4$, and never $2$. Contradiction.
+\end{proof}
+
+\begin{remark}
+By Proposition~\ref{prop:fixed}(e) and $|\Fix(t)| \equiv |\Fix(t) \cap \pi_0| \pmod 5$, the remaining cases are: $t$ is an elation ($19$ fixed points, axis and centre in $\pi_0$), or $\Fix(t)$ is a flag. Both are open.
+\end{remark}
+
+\section{Open cases}\label{sec:open}
+
+The prime orders $3$, $5$, $7$, $19$ are not excluded. Neither are the groups of orders $15$, $7 \rtimes 3$, $19 \rtimes 3$, $3^a$, $5$, $7^c$ ($c \le 3$), $19$, and their combinations allowed by Theorem~\ref{thm:main}. Standard tools (the Bruck--Ryser type condition of Hughes \cite{HugTAMS} over cyclotomic fields, the binary code of the plane) give no contradiction in these cases, as far as we checked.
+
+\paragraph{AI assistance.}
+Most derivations were produced by an AI agent (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results. Theorem~\ref{thm:main} was also re-derived by a separate agent from the statements of \ref{R:Hughes}--\ref{R:17} alone. The work has not been checked by a human specialist.
+
+\begin{thebibliography}{99}
+\bibitem{Bru55} R.\,H. Bruck, Difference sets in a finite group, \emph{Trans.\ Amer.\ Math.\ Soc.} 78 (1955) 464--481.
+\bibitem{FT63} W. Feit and J.\,G. Thompson, Solvability of groups of odd order, \emph{Pacific J.\ Math.} 13 (1963) 775--1029.
+\bibitem{Gor94} D.\,M. Gordon, The prime power conjecture is true for $n < 2{,}000{,}000$, \emph{Electron.\ J.\ Combin.} 1 (1994) R6.
+\bibitem{Hug57} D.\,R. Hughes, Generalized incidence matrices over group algebras, \emph{Illinois J.\ Math.} 1 (1957) 545--551.
+\bibitem{HugTAMS} D.\,R. Hughes, Collineations and generalized incidence matrices, \emph{Trans.\ Amer.\ Math.\ Soc.} 86 (1957) 284--296.
+\bibitem{HP73} D.\,R. Hughes and F.\,C. Piper, \emph{Projective Planes}, Springer, 1973.
+\bibitem{JvT} Z. Janko and Tran van Trung, Projective planes of order $12$ do not possess an elation of order $3$, \emph{Studia Sci.\ Math.\ Hungar.} 16 (1981) 115--118.
+\bibitem{K17} Y. Kobayashi, A projective plane of order $18$ admits no collineation of order $17$ (computer-assisted), preprint, \url{https://github.com/yudaikobayashi/finite-projective-plane-order-18}.
+\bibitem{LTS89} C.\,W.\,H. Lam, L. Thiel and S. Swiercz, The non-existence of finite projective planes of order $10$, \emph{Canad.\ J.\ Math.} 41 (1989) 1117--1123.
+\bibitem{Whi79} S.\,H. Whitesides, Collineations of projective planes of order $10$, I, II, \emph{J.\ Combin.\ Theory Ser.\ A} 26 (1979) 249--277.
+\end{thebibliography}
+
+\end{document}
