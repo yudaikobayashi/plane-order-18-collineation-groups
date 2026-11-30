@@ -1,0 +1,17 @@
+# The order of the collineation group of a projective plane of order 18
+
+> **Status.** Draft preprint, **not peer reviewed**; novelty not verified against the literature.
+> Most derivations were done by AI (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results.
+
+**Main result.** If a projective plane of order 18 exists, every group of collineations has order
+3^a · m with m ∈ {1, 5, 7, 19, 49, 343}.
+
+The proof is by hand from known results: Hughes (1957, no collineations of even order for n ≡ 2 mod 4),
+Feit–Thompson, Bruck's subplane bound, Gordon (1994, abelian planar difference sets), and the author's
+computer-assisted exclusion of collineations of order 17
+([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)).
+The paper also excludes one case of a collineation of order 15.
+
+- Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`)
+
+License: CC BY 4.0.
