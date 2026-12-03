@@ -6,6 +6,8 @@
 **Main result.** If a projective plane of order 18 exists, every group of collineations has order
 3^a · m with m ∈ {1, 5, 7, 19, 49, 343}.
 
+**Update (2026-12-03).** The case m = 343 is excluded by a ternary-code argument in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words) (Proposition w7), so m ∈ {1, 5, 7, 19, 49}.
+
 The proof is by hand from known results: Hughes (1957, no collineations of even order for n ≡ 2 mod 4),
 Feit–Thompson, Bruck's subplane bound, Gordon (1994, abelian planar difference sets), and the author's
 computer-assisted exclusion of collineations of order 17
