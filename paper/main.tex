@@ -151,6 +151,10 @@ The case $m=343$ can be removed. A group of order $343$ would act regularly on t
 The case $m=49$ can also be removed, by a computer-assisted argument: a hand proof shows that the relevant $7\times7$ quotient matrix over $\mathbb F_{729}$ has rank at least $2$, and an exhaustive search with two independently written programs finds no quotient for any of the $12$ possible orbit-matrix classes. Hence $m\in\{1,5,7,19\}$. See Proposition~f147 in \url{https://github.com/yudaikobayashi/plane18-small-words}.
 \end{remark}
 
+\begin{remark}[Note added 2026-12-04]
+The group $19\rtimes3$ is also excluded, by a computer-assisted argument: an element of order $3$ normalizing $\langle\sigma_{19}\rangle$ must have exactly $7$ fixed points, and the five fixed rows of the orbit matrix (in $49$ classes) admit no lift; this was checked with three independently written encodings. Hence if $19$ divides $|\mathrm{Aut}\,\Pi|$, then $|\mathrm{Aut}\,\Pi|\in\{19,3^{18}\cdot19\}$. See Proposition~o57 in \url{https://github.com/yudaikobayashi/plane18-small-words}.
+\end{remark}
+
 \begin{remark}\label{rem:17}
 Without \ref{R:17}, Proposition~\ref{prop:fixed} gives for $p = 17$: $f \equiv 3 \pmod{17}$, and $\Fix(\sigma)$ is a triangle or a line together with a point outside it; the rest of the argument is unchanged except that $17$ must be added as a possible prime factor.
 \end{remark}
