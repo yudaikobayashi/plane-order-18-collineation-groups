@@ -6,7 +6,7 @@
 **Main result.** If a projective plane of order 18 exists, every group of collineations has order
 3^a · m with m ∈ {1, 5, 7, 19, 49, 343}.
 
-**Update (2026-12-04).** The group 19⋊3 is excluded as well (computer-assisted, three independent encodings; Proposition o57 there), so if 19 divides |Aut Π| then |Aut Π| ∈ {19, 3^18·19}.
+**Update (2026-12-04).** The group 19⋊3 is excluded as well (computer-assisted, three independent encodings; Proposition o57 there), so if Π has a collineation σ of order 19 then Aut Π = ⟨σ⟩ ≅ C19.
 
 **Update (2026-12-04).** The case m = 49 is also excluded (computer-assisted, two independent implementations; [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words), Proposition f147), so m ∈ {1, 5, 7, 19}.
 
