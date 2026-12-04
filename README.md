@@ -10,7 +10,7 @@
 
 **Update (2026-12-04).** The case m = 49 is also excluded (computer-assisted, two independent implementations; [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words), Proposition f147), so m ∈ {1, 5, 7, 19}.
 
-**Update (2026-12-03).** The case m = 343 is excluded by a ternary-code argument in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words) (Proposition w7), so m ∈ {1, 5, 7, 19, 49}.
+**Update (2026-12-03).** The case m = 343 is excluded for the groups of exponent 7 by a ternary-code argument in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words) (Proposition w7); the remaining groups of order 343 contain a subgroup of order 49 and are excluded by the 2026-12-04 update. (Corrected 2026-12-04: this note earlier said the argument covers all groups of order 343.)
 
 The proof is by hand from known results: Hughes (1957, no collineations of even order for n ≡ 2 mod 4),
 Feit–Thompson, Bruck's subplane bound, Gordon (1994, abelian planar difference sets), and the author's
