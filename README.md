@@ -6,7 +6,7 @@
 **Main result.** If a projective plane of order 18 exists, every group of collineations has order
 3^a · m with m ∈ {1, 5, 7, 19, 49, 343}.
 
-**Update (2026-12-05).** The plane admits no abelian collineation group of order 81 (by hand, via a Hughes-type parity condition for elements of order 9), so every 3-subgroup of Aut Π has order at most 3^6. Together with further hand arguments (Tarry's theorem for elation groups), Aut Π is a 3-group of order at most 3^6, C5, C15, C5 × C3², C7, 7⋊3 or C19; see [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words), Theorem noab81 and Corollary autcor.
+**Update (2026-12-05, corrected).** An abelian collineation group of order 81 must contain a group of order 9 of elations with a common centre and axis (by hand, via a Hughes-type parity condition for elements of order 9); if no such elation group exists, every 3-subgroup of Aut Π has order at most 3^6. An earlier version of this note claimed this unconditionally; the proof overlooked that 9 divides 18. Aut Π is a 3-group, C5, C15, C5 × C3², C7, 7⋊3 or C19; see [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words), Theorem noab81 and Corollary autcor.
 
 **Update (2026-12-04).** The group 19⋊3 is excluded as well (computer-assisted, three independent encodings; Proposition o57 there), so if Π has a collineation σ of order 19 then Aut Π = ⟨σ⟩ ≅ C19.
 
