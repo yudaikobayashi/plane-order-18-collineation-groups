@@ -5,14 +5,14 @@
 
 **Main result.** If a projective plane Π of order 18 exists, then Aut Π is one of the following:
 
-- a 3-group of order at most 3^4 and exponent at most 9;
+- a 3-group of order at most 3^3 and exponent at most 9;
 - C5 or C15;
 - C7, or C7 ⋊ C3 (whose elements of order 3 fix exactly one point);
 - C19.
 
 In particular every collineation has order 1, 3, 5, 7, 9, 15 or 19.
 
-The computer-assisted steps are: no collineation of order 17 ([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)); no collineation group of order 49, no group 19 ⋊ 3, the fixed structure in 7 ⋊ 3, the group C5 × C3², the enumeration used for the bound 3^4, and no collineation of order 27. Each was done with at least two independently written programs; code and data are in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words). Everything else is by hand.
+The computer-assisted steps are: no collineation of order 17 ([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)); no collineation group of order 49, no group 19 ⋊ 3, the fixed structure in 7 ⋊ 3, the group C5 × C3², an enumeration of admissible permutation groups (used for the bound 3^3), and no collineation of order 27. Each was done with at least two independently written programs; code and data are in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words). Everything else is by hand.
 
 **Open cases.** Single collineations of order 5, 7 and 19; C15 (two types of its element of order 3); C7 ⋊ C3 (one type); three types of elements of order 9.
 
@@ -20,6 +20,7 @@ The computer-assisted steps are: no collineation of order 17 ([finite-projective
 
 ## History
 
+- **2026-12-06.** Every 3-subgroup of Aut Π has order at most 27 (Theorem s33). The new ingredient is a counting argument modulo 4 for groups of order 27 fixing a flag; the proof is by hand except for one step that uses the existing enumeration of admissible groups.
 - **2026-12-05.** Rewritten as a paper on the whole collineation group (title changed from "The order of the collineation group of a projective plane of order 18"). New: every 3-subgroup has order at most 3^4 and exponent at most 9; no collineation of order 27; Aut Π is C5 or C15 when 5 divides its order.
 - **2026-12-05.** No abelian collineation group of order 81; C5 × P and 7 ⋊ 3 described.
 - **2026-12-04.** 19 ⋊ 3 and groups of order 49 excluded (computer-assisted).
