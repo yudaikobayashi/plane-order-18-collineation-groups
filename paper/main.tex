@@ -1,56 +1,43 @@
-\documentclass[11pt,a4paper]{article}
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathtools}
-\usepackage{booktabs}
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
 \usepackage{enumitem}
-\usepackage[margin=2.3cm]{geometry}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={The order of the collineation group of a projective plane of order 18},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; preprint, not peer reviewed}]{hyperref}
-
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\ZZ}{\mathbb{Z}}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[pdfauthor={Yudai Kobayashi},pdftitle={The collineation group of a projective plane of order 18},colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\Fix}{\operatorname{Fix}}
-
-\title{The order of the collineation group of a projective plane of order $18$}
+\setlength{\emergencystretch}{3em}
+\title{The collineation group of a projective plane of order $18$}
 \author{Yudai Kobayashi}
-\date{Draft, \today}
-
-\setlength{\emergencystretch}{3em}\setlist{topsep=2pt,partopsep=0pt}
+\date{Draft, 5 December 2026. Not peer reviewed.}
 \begin{document}
+\begin{abstract}
+Let $\Pi$ be a projective plane of order $18$, if one exists. We show that $\mathrm{Aut}\,\Pi$ is a $3$-group of order at most $3^4$ and exponent at most $9$, or one of $C_5$, $C_{15}$, $C_7$, $C_7\rtimes C_3$, $C_{19}$; in particular every collineation has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$. Besides classical results (Hughes, Feit--Thompson, Bruck, Gordon, Tarry), the main ingredients are: a group of elations with common centre and axis of order $n/2$ in a plane of order $n\equiv2\pmod4$ would give a Hadamard matrix of order $n$; a Hughes-type parity condition for elements of order $3^e$; an elementary difference argument for elements of order $9$; and a reduction of elements of order $27$ to a small combinatorial problem, settled by computer. The computer-assisted steps were each done with at least two independently written programs.
+\end{abstract}
 \maketitle
 
-\begin{abstract}
-Let $G$ be the full collineation group of a projective plane of order $18$, if one exists.
-We show that $|G| = 3^a m$ with $m \in \{1, 5, 7, 19, 49, 343\}$.
-The proof combines Hughes' theorem that such a plane has no collineation of even order, the Feit--Thompson theorem, Bruck's bound on subplanes, Gordon's verification of the prime power conjecture for abelian planar difference sets of small order, and the author's computer-assisted exclusion of collineations of order $17$; everything else is elementary counting.
-Notes added after the proof reduce this, with further computer-assisted arguments, to $m \in \{1, 5, 7, 19\}$, with $|G| = 19$ whenever $19$ divides $|G|$.
-We also show that a collineation of order $15$ cannot have its cube and its fifth power fixing the same subplane of order $3$.
-\end{abstract}
-
 \section{Introduction}
+A projective plane of order $n$ has $n^2+n+1$ points and as many lines, $n+1$ points on every line and $n+1$ lines through every point. No plane of non-prime-power order is known. Order $6$ is excluded by the Bruck--Ryser theorem, order $10$ by a large computation \cite{LTS89}; order $12$ is the first open case, and $18=3^2+3^2$ is the first open order $n\equiv2\pmod4$. For order $10$, before the plane itself was excluded, the possible collineation groups were narrowed down step by step (Whitesides \cite{Whi79} and others); for order $12$ see Janko and van Trung \cite{JvT}. We do the same for order $18$.
 
-A projective plane of order $n$ has $n^2+n+1$ points and as many lines, $n+1$ points on every line and $n+1$ lines through every point.
-No plane of non-prime-power order is known. Order $6$ is excluded by the Bruck--Ryser theorem, order $10$ by a large computation \cite{LTS89}; order $12$ is the first open case, and $18 = 3^2+3^2$ is the first open order $n \equiv 2 \pmod 4$.
-
-For order $10$, before the plane itself was excluded, the possible collineation groups were narrowed down step by step (Whitesides \cite{Whi79} and others); for order $12$ see Janko and van Trung \cite{JvT}. We do the same for order $18$.
-
-\begin{theorem}\label{thm:main}
-Let $\Pi$ be a projective plane of order $18$ and $G$ a group of collineations of $\Pi$. Then $|G| = 3^a m$ with $a \ge 0$ and $m \in \{1, 5, 7, 19, 49, 343\}$.
+\begin{theorem}[Main theorem]\label{main}
+Let $\Pi$ be a projective plane of order $18$. Then $\mathrm{Aut}\,\Pi$ is one of the following:
+\begin{enumerate}
+\item a $3$-group of order at most $3^4$ and exponent at most $9$ (Theorems~\ref{s34} and~\ref{no27});
+\item $C_5$ or $C_{15}$ (Theorem~\ref{m5}, Lemma~\ref{tarry}, Proposition~\ref{c5mix});
+\item $C_7$, or $C_7\rtimes C_3$ whose elements of order $3$ are of flag type with one fixed point (Propositions~\ref{m7} and~\ref{o21});
+\item $C_{19}$ (Proposition~\ref{o57}).
+\end{enumerate}
+In particular every collineation of $\Pi$ has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$.
 \end{theorem}
 
-Theorem~\ref{thm:main} uses the exclusion of collineations of order $17$ from \cite{K17}, which is computer-assisted, not peer reviewed, and holds under the assumptions stated there. Without it, the same argument gives the statement with $17$ allowed as an additional factor of $m$ (see Remark~\ref{rem:17}). The notes added after the proof of Theorem~\ref{thm:main} reduce the list to $m \in \{1, 5, 7, 19\}$.
+The computer-assisted inputs are: the exclusion of collineations of order $17$ \cite{K17}; Propositions~\ref{o49}, \ref{o57} and~\ref{o21}, proved in \cite{SW}; Proposition~\ref{c5mix}; the enumeration used in Theorem~\ref{s34}; and Theorem~\ref{no27}. Everything else is proved by hand. Code and data are in \cite{SW}.
 
-The remaining open questions are listed in Section~\ref{sec:open}. Section~\ref{sec:15} contains a partial result on elements of order $15$.
+\emph{Open cases.} To show that $\mathrm{Aut}\,\Pi$ is a $3$-group, it remains to exclude single collineations of orders $5$, $7$ and $19$, the group $C_{15}$ (its element of order $3$ is an elation or fixes exactly one point; both are open) and $C_7\rtimes C_3$ (one type remains). Among $3$-elements, three types of elements of order $9$ remain (Section~\ref{sec9}).
+
+\emph{History.} Earlier versions of this paper (in the same repository) proved only $|\mathrm{Aut}\,\Pi|=3^am$ with $m\in\{1,5,7,19,49,343\}$ (Theorem~\ref{thm:order} below), with notes added as further cases were excluded; this version incorporates those results.
+
+\emph{AI assistance.} Most derivations and all programs were produced by an AI agent (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results. Hand proofs were re-checked by separate agents, and each computation was repeated by an independently written program. The work has not been checked by a human specialist.
 
 \paragraph{Results used.}
 \begin{enumerate}[label=(R\arabic*)]
@@ -108,7 +95,22 @@ $p = 5$. $f \equiv 3$, so $P$ fixed exists; $r \in \{4, 9, 14\}$ and fixed lines
 $p = 3$. $f \equiv 343 \equiv 1 \pmod 3$. If $\Fix(\sigma)$ contains a quadrangle it is a subplane of order $m \le 3$ with $m + 1 \equiv 1 \pmod 3$, so $m = 3$. Otherwise Lemma~\ref{lem:quad} applies (or all fixed points are collinear).
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:main}}
+\begin{lemma}\label{coll}
+Let $\Pi$ have order $18$ and let $g$ be a collineation of prime order $p$. Then $p\in\{3,5,7,19\}$, and
+$g$ fixes exactly one point and one line, not incident, if $p=19$; no point if $p=7$; a subplane $PG(2,3)$ if $p=5$;
+and if $p=3$, either a subplane $PG(2,3)$, or $k\in\{1,7,13,19\}$ points on a fixed line $\ell$ and $k$ fixed lines through a point $Q\in\ell$ ($k=19$: an elation with centre $Q$ and axis $\ell$).
+Moreover $|\mathrm{Aut}\,\Pi|=3^am$ with $m\in\{1,5,7,19,49,343\}$.
+\end{lemma}
+\begin{proof}[Sketch]
+No collineation has even order by Hughes \cite{Hug57}, so $\mathrm{Aut}\,\Pi$ is solvable by the Feit--Thompson theorem \cite{FT63}; there is no collineation of order $17$ by the computer-assisted result of \cite{K17}. The number of fixed points is $\equiv343\pmod p$, a fixed line carries $\equiv19\pmod p$ fixed points, a collineation fixes as many lines as points (its permutation matrices on points and on lines are conjugate by the incidence matrix; see \cite{Dem68}), and a fixed quadrangle spans a subplane, of order at most $3$ by Bruck \cite{Bru55}. For $p=3$, if $\mathrm{Fix}(g)$ contains no quadrangle, it lies on a line $\ell$ together with at most one point $Q'\notin\ell$ (Lemma~\ref{lem:quad}); a fixed point $x\in\ell$ would make $Q'x$ a fixed line with exactly $2\not\equiv1\pmod3$ fixed points, so all fixed points lie on one line $\ell$, and dually all fixed lines pass through one point $Q$, with $Q\in\ell$ (for $k\ge2$, $\ell$ joins two fixed points; for $k=1$, the fixed point lies on $\equiv19\equiv1\pmod 3$ fixed lines, hence on the unique fixed line). If $k=19$, then $g$ is central with axis $\ell$ and centre $Q$, and an elation as $3\nmid17$. Even $k$ means that the number $(343-k)/3$ of nontrivial orbits is odd, and then Hughes' condition \cite[Thm.~3.1]{HugTAMS} requires a nontrivial integer solution of $x^2=18y^2\pm3z^2$ (with the sign given there); there is none for either sign, since the Hilbert symbol $(18,\pm3)_3=(2,\pm3)_3=-1$. The group order is Theorem~\ref{thm:order}. The cases $m=49$ and $m=343$ are excluded by Proposition~\ref{o49}.
+\end{proof}
+
+
+\section{The order of the collineation group}
+
+\begin{theorem}\label{thm:order}
+Let $G$ be a group of collineations of a projective plane of order $18$. Then $|G|=3^am$ with $a\ge0$ and $m\in\{1,5,7,19,49,343\}$.
+\end{theorem}
 
 By \ref{R:Hughes}, $|G|$ is odd, so $G$ is solvable \ref{R:FT}. By Proposition~\ref{prop:fixed}(a), $|G| = 3^a 5^b 7^c 19^d$.
 
@@ -140,39 +142,58 @@ $\{5,7\}$: in a group $H$ of order $5 \cdot 7^c$ the number of Sylow $5$-subgrou
 $\{7,19\}$: in $H$ of order $19 \cdot 7^c$ the number of Sylow $19$-subgroups divides $7^c$ and is $\equiv 1 \pmod{19}$; since $7, 49 \equiv 7, 11$ and $343 \equiv 1 \pmod{19}$, it is $1$ or $343$. If it is $1$, an element of order $7$ centralizes $C_{19}$ ($7 \nmid 18$), giving $133$. If it is $343$, then $c = 3$, the $343 \cdot 18$ elements of order $19$ leave exactly $343$ elements, which form the unique Sylow $7$-subgroup $N$, normal of order $343$. By Proposition~\ref{prop:fixed}(c), $N$ acts regularly on the $343$ points. An element $\sigma$ of order $19$ has $C_N(\sigma) = 1$ (else an element of order $133$), so it induces an automorphism of order $19$ of $N$. Among the five groups of order $7^3$, only $C_7^3$ has an automorphism of order $19$: $|\mathrm{Aut}(C_{343})| = 294$, $|\mathrm{Aut}(C_{49} \times C_7)| = 2^2 3^2 7^3$, and the automorphism groups of the two non-abelian groups of order $7^3$ have order dividing $7^3 \cdot |\mathrm{GL}(2,7)| = 7^3 \cdot 2016$, while $19 \mid 7^3 - 1 = 342$ divides $|\mathrm{GL}(3,7)|$. So $N \cong C_7^3$ is an abelian group acting regularly on the points, contrary to \ref{R:Gordon}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
 By Lemmas~\ref{lem:sylow} and~\ref{lem:hall}, the Hall $\{5,7,19\}$-subgroup of $G$ has order $5^b 7^c 19^d$ with $b, d \le 1$, $c \le 3$, and no two of $5$, $7$, $19$ both divide it. Hence $m = 5^b 7^c 19^d \in \{1, 5, 7, 49, 343, 19\}$.
 \end{proof}
 
-\begin{remark}[Note added 2026-12-03]
-The case $m=343$ can be removed for the groups of exponent $7$: the abelian one by \ref{R:Gordon}, and the extraspecial one by a parity argument on the ternary code, using the Witt class of $W=C_3^\perp/E$ and the multiplicities of the irreducible $\mathbb F_3$-modules of its subgroups of order $7$ (Proposition~w7 in \url{https://github.com/yudaikobayashi/plane18-small-words}). The remaining groups of order $343$ contain a subgroup of order $49$ and are removed by the next note. (Corrected 2026-12-04: an earlier version of this note claimed that the parity argument excludes all five groups of order $7^3$; it does not apply to the extraspecial group of exponent $49$.)
-\end{remark}
-
-\begin{remark}[Note added 2026-12-04]
-The case $m=49$ can also be removed, by a computer-assisted argument: a hand proof shows that the relevant $7\times7$ quotient matrix over $\mathbb F_{729}$ has rank at least $2$, and an exhaustive search with two independently written programs finds no quotient for any of the $12$ possible orbit-matrix classes. Hence $m\in\{1,5,7,19\}$. See Proposition~f147 in \url{https://github.com/yudaikobayashi/plane18-small-words}.
-\end{remark}
-
-\begin{remark}[Note added 2026-12-04]
-The group $19\rtimes3$ is also excluded, by a computer-assisted argument: an element of order $3$ normalizing $\langle\sigma_{19}\rangle$ must have exactly $7$ fixed points (using Hughes' Hasse--Minkowski condition \cite{HugTAMS} to exclude an even number of fixed points), and the five fixed rows of the orbit matrix (in $49$ classes) admit no lift; this was checked with three independently written encodings. Hence, by Burnside's transfer theorem and the bound $81$ on $3$-groups of elations with a common axis or centre, if $\Pi$ has a collineation $\sigma$ of order $19$ then $\mathrm{Aut}\,\Pi=\langle\sigma\rangle$. See Proposition~o57 in \url{https://github.com/yudaikobayashi/plane18-small-words}.
-\end{remark}
-
-\begin{remark}[Note added 2026-12-05]
-For the group $7\rtimes3$, an element of order $3$ must be of flag type with exactly one fixed point: the other fixed structures are excluded by hand ($19$ and $13$ fixed points on a line) or by computer ($7$ fixed points, and a fixed subplane $PG(2,3)$), with two independent implementations. See Proposition~o21 in \url{https://github.com/yudaikobayashi/plane18-small-words}.
-\end{remark}
-
-\begin{remark}[Note added 2026-12-05]
-By hand: a collineation group of order $3^a\cdot7$ with $a\ge1$ is $7\rtimes3$, and one of order $3^a\cdot5$ is $C_5\times P$ with $P$ a $3$-group acting faithfully on the fixed subplane, so $|P|\le27$. Hence $\mathrm{Aut}\,\Pi$ is a $3$-group, $C_5\times P$, $C_7$, $7\rtimes3$ or $C_{19}$. See Corollary~autcor in \url{https://github.com/yudaikobayashi/plane18-small-words}.
-\end{remark}
-
 \begin{remark}\label{rem:17}
-Without \ref{R:17}, Proposition~\ref{prop:fixed} gives for $p = 17$: $f \equiv 3 \pmod{17}$, and $\Fix(\sigma)$ is a triangle or a line together with a point outside it; the rest of the argument is unchanged except that $17$ must be added as a possible prime factor.
+Without \ref{R:17}, Proposition~\ref{prop:fixed} gives for $p = 17$: $f \equiv 3 \pmod{17}$, and $\Fix(\sigma)$ is a triangle or a line together with a point outside it; the rest of the proof of Theorem~\ref{thm:order} is unchanged except that $17$ must be added as a possible prime factor.
 \end{remark}
 
-\begin{remark}
-Elements of order $57$ and $21$ do not exist either. For $57$: $\sigma_3$ fixes the fixed line $\ell$ of $\sigma_{19}$ and, commuting with $\sigma_{19}$, has a $\sigma_{19}$-invariant set of fixed points on $\ell$, so none or all $19$; by \eqref{eq:cong} not none, and if all then $\sigma_3$ is a perspectivity with axis $\ell$ fixing $P \notin \ell$, hence a homology with centre $P$, whose order divides $n-1=17$; impossible. For $21$: $\sigma_7$ acts without fixed points on $\Fix(\sigma_3)$, so $7 \mid f$ and $f \equiv 1 \pmod 3$ give $f = 7$ (as $f \le 20$ outside the subplane case, and $13$ is not divisible by $7$). By Lemma~\ref{lem:quad} some line carries at least $6$ of these $7$ points; it is unique, so $\sigma_7$ fixes it, a contradiction. The non-abelian group $7 \rtimes 3$ is not excluded; for $19 \rtimes 3$ see the notes added above.
-\end{remark}
 
-\section{Elements of order 15}\label{sec:15}
+\section{Elements of order $21$, and three computer-assisted results}
+
+\begin{lemma}\label{no21}
+$\Pi$ has no collineation of order $21$.
+\end{lemma}
+\begin{proof}
+If $\tau$ (order $7$) commutes with $\sigma$ (order $3$), then $\tau$ acts fixed-point-freely on $\mathrm{Fix}(\sigma)$, so $|\mathrm{Fix}(\sigma)|=7$, and these $7$ points lie on the axis of $\sigma$ (Lemma~\ref{coll}: $7$ points do not form a subplane $PG(2,3)$), a line fixed by $\tau$, which is impossible.
+\end{proof}
+
+We use three computer-assisted results proved in \cite{SW}; the first gives $m\in\{1,5,7,19\}$ in Theorem~\ref{thm:order}.
+\begin{proposition}[{\cite{SW}}]\label{o49}
+$\Pi$ admits no collineation group of order $49$.
+\end{proposition}
+\begin{proposition}[{\cite{SW}}]\label{o57}
+No collineation of order $3$ normalizes a subgroup of order $19$. Consequently, if $\Pi$ admits a collineation $\sigma$ of order $19$, then $\mathrm{Aut}\,\Pi=\langle\sigma\rangle\cong C_{19}$.
+\end{proposition}
+\begin{proposition}[{\cite{SW}}]\label{o21}
+If $\langle\tau\rangle\rtimes\langle t\rangle$ is a collineation group of order $21$, then $t$ is of flag type with exactly one fixed point.
+\end{proposition}
+
+\section{Groups of order $3^a\cdot5$ and $3^a\cdot7$}
+
+\begin{lemma}\label{fix3}
+Let $K\ne1$ be a $3$-group of collineations of $\Pi$. Then $K$ fixes $f_K\equiv1\pmod 3$ points, and $1\le f_K\le 20$.
+If the set $\mathrm{Fix}(K)$ of fixed points contains a quadrangle, then $\mathrm{Fix}(K)=\mathrm{Fix}(k)$ is a subplane $PG(2,3)$ for every $k\in K$ of order $3$; in particular $f_K=13$.
+\end{lemma}
+\begin{proof}
+The non-fixed points lie in $K$-orbits of length divisible by $3$, and $343\equiv1\pmod3$. Let $k\in K$ have order $3$. Then $\mathrm{Fix}(K)\subseteq\mathrm{Fix}(k)$, and by Lemma~\ref{coll} $\mathrm{Fix}(k)$ is a subplane $PG(2,3)$ or lies on a line together with at most one further point, so $f_K\le20$. If $\mathrm{Fix}(K)$ contains a quadrangle, so does $\mathrm{Fix}(k)$, which is then a subplane $\sigma\cong PG(2,3)$. The subplane generated by the quadrangle is fixed pointwise by $K$ and contained in $\sigma$. Since a plane of order $3$ has no proper subplane (Bruck \cite{Bru55}), it equals $\sigma$, and $\sigma\subseteq\mathrm{Fix}(K)\subseteq\mathrm{Fix}(k)=\sigma$.
+\end{proof}
+
+\begin{lemma}\label{tau3}
+A collineation $\tau$ of order $7$ normalizes no nontrivial $3$-group of collineations.
+\end{lemma}
+\begin{proof}
+Let $\tau$ normalize the $3$-group $K\ne1$. Then $\tau$ permutes $\mathrm{Fix}(K)$, without fixed points (Lemma~\ref{coll}), so $7\mid f_K$. With Lemma~\ref{fix3} this gives $f_K=7$, and $\mathrm{Fix}(K)$ contains no quadrangle. By Lemma~\ref{lem:quad}, at least $6$ of the $7$ points lie on a line $\ell$, and $\ell$ is the only line containing three of them. Hence $\tau$ fixes $\ell$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{m7}
+Let $G$ be a collineation group of $\Pi$ of order $3^a\cdot7$ with $a\ge1$. Then $G\cong C_7\rtimes C_3$. In particular, if $7$ divides $|\mathrm{Aut}\,\Pi|$, then $\mathrm{Aut}\,\Pi\cong C_7$ or $C_7\rtimes C_3$.
+\end{proposition}
+\begin{proof}
+$G$ is solvable, so a minimal normal subgroup $M$ of $G$ is an elementary abelian $p$-group. By Lemma~\ref{tau3}, $p\ne3$, so $M=\langle\tau\rangle$ has order $7$ and is normal. A $3$-element of $C_G(\tau)$ would give an element of order $21$ (Lemma~\ref{no21}), so $C_G(\tau)=\langle\tau\rangle$. Then $G/\langle\tau\rangle$ embeds in $\mathrm{Aut}(C_7)\cong C_6$, so $|G|=21$ since $|G|$ is odd and $a\ge1$. $G$ is non-abelian because $C_G(\tau)=\langle\tau\rangle$. The last statement follows since $|\mathrm{Aut}\,\Pi|=3^am$ with $m\in\{1,5,7,19\}$ (Lemma~\ref{coll} and Proposition~\ref{o49}, both computer-assisted).
+\end{proof}
 
 Let $g$ have order $15$, $h = g^3$ (order $5$), $t = g^5$ (order $3$). By Proposition~\ref{prop:fixed}(d), $\pi_0 = \Fix(h)$ is a subplane of order $3$, and $t$ preserves it.
 
@@ -195,28 +216,211 @@ Now \eqref{eq:om} for off orbits $i, k$ reads
 A row of non-negative integers with sum $6$ and sum of squares $20$ is $\{4, 2, 0^7\}$. The inner product of two such rows is a sum of products of entries in $\{2,4\}$, hence divisible by $4$, and never $2$. Contradiction.
 \end{proof}
 
-\begin{remark}
-By Proposition~\ref{prop:fixed}(e) and $|\Fix(t)| \equiv |\Fix(t) \cap \pi_0| \pmod 5$, the remaining cases are: $t$ is an elation ($19$ fixed points, axis and centre in $\pi_0$), or $\Fix(t)$ is a flag. Both are open.
-\end{remark}
+\begin{lemma}\label{h3geo}
+Let $h$ be a collineation of order $5$, with $\pi_0=\mathrm{Fix}(h)\cong PG(2,3)$. There is no $3$-group $R\ne1$ of collineations normalized by $h$ such that every proper $h$-invariant subgroup of $R$ has index at least $27$ in $R$.
+\end{lemma}
+\begin{proof}
+Suppose $R$ is such a group. For a point or line $x$ of $\pi_0$, the stabilizer $R_x$ is $h$-invariant, so the $R$-orbit of $x$ has length $1$ or at least $27$. Let $x\in L$ be a point and a line of $\pi_0$. If $R$ fixes $L$, the orbit of $x$ lies on $L$ and has length at most $19$, so $R$ fixes $x$; dually, if $R$ fixes $x$, it fixes $L$. As the incidence graph of $\pi_0$ is connected, either $R$ fixes every point and line of $\pi_0$, or none.
 
-\section{Open cases}\label{sec:open}
+In the first case, let $1\ne r\in R$ and let $r'$ be a power of $r$ of order $3$. Then $\mathrm{Fix}(r')\supseteq\pi_0$ contains a quadrangle, so it is a subplane $PG(2,3)$ by Lemma~\ref{coll}, hence equal to $\pi_0$, and $\pi_0\subseteq\mathrm{Fix}(r)\subseteq\mathrm{Fix}(r')=\pi_0$. So $R$ acts semiregularly on the $330$ points outside $\pi_0$, and $|R|$ divides $330$, so $|R|\le 3$. But the trivial subgroup is $h$-invariant, so $|R|\ge27$.
 
-The prime orders $3$, $5$, $7$, $19$ are not excluded. Neither are the groups of orders $15$, $7 \rtimes 3$, $3^a$, $5$, $7$, $19$, and their combinations allowed by Theorem~\ref{thm:main} and the notes added after it (in particular, a group containing an element of order $19$ is cyclic of order $19$, and there is no group of order $49$). Standard tools (the Bruck--Ryser type condition of Hughes \cite{HugTAMS} over cyclotomic fields, the binary code of the plane) give no contradiction in these cases, as far as we checked.
+In the second case $h$ permutes $\mathrm{Fix}(R)$ without fixed points, since the points fixed by $h$ are those of $\pi_0$. So $5\mid f_R$, and Lemma~\ref{fix3} gives $f_R=10$ and no quadrangle in $\mathrm{Fix}(R)$. As in the proof of Lemma~\ref{tau3}, at least $9$ of these points lie on a line $\ell$, which is the only line containing three of them. So $h$ fixes $\ell$, and $\ell$ is a line of $\pi_0$, fixed by $R$, a contradiction.
+\end{proof}
 
-\paragraph{AI assistance.}
-Most derivations were produced by an AI agent (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results. Theorem~\ref{thm:main} was also re-derived by a separate agent from the statements of \ref{R:Hughes}--\ref{R:17} alone. The work has not been checked by a human specialist.
+\begin{proposition}\label{h3}
+Let $h$ be a collineation of order $5$. Then $h$ centralizes every $3$-group of collineations that it normalizes.
+\end{proposition}
+\begin{proof}
+Suppose $h$ normalizes a $3$-group $K$ and acts on it nontrivially. Among the $h$-invariant subgroups of $K$ on which $h$ acts nontrivially, choose a minimal one, $R$. Every proper $h$-invariant subgroup $S$ of $R$ is centralized by $h$, so $S\le C_R(h)<R$. The element $h$ permutes $R\setminus C_R(h)$ in orbits of length $5$, so $5$ divides $|R|-|C_R(h)|=|C_R(h)|(3^i-1)$, where $3^i=|R:C_R(h)|$. Hence $4\mid i$, and $|R:S|\ge|R:C_R(h)|\ge81>27$. This contradicts Lemma~\ref{h3geo}.
+\end{proof}
+
+\begin{theorem}\label{m5}
+Let $G$ be a collineation group of $\Pi$ of order $3^a\cdot5$, and let $h\in G$ have order $5$, with $\pi_0=\mathrm{Fix}(h)$. Then $G=\langle h\rangle\times P$, where $P$ is a $3$-group acting faithfully on $\pi_0$. Hence $P$ is isomorphic to a subgroup of a Sylow $3$-subgroup of $PGL(3,3)$, which is extraspecial of order $27$ and exponent $3$, and $a\le3$. Every element $t\in P$ of order $3$ either is an elation with centre and axis in $\pi_0$, or fixes exactly one point and one line. In particular, if $a\ge1$ then $G$ contains a cyclic subgroup of order $15$, and if $5$ divides $|\mathrm{Aut}\,\Pi|$ then $|\mathrm{Aut}\,\Pi|\in\{5,15,45,135\}$. By Lemma~\ref{tarry} below, in fact $|P|\le9$, $P\not\cong C_9$, and if $|P|=9$ then $P$ contains elements of order $3$ with one fixed point; so $|\mathrm{Aut}\,\Pi|\in\{5,15,45\}$.
+\end{theorem}
+\begin{proof}
+Suppose $\langle h\rangle$ is not normal in $G$. Then $O_5(G)=1$, and since $G$ is solvable, $C_G(O_3(G))\le O_3(G)$ (Hall--Higman \cite[Lemma~1.2.3]{HH56}). But $h$ normalizes $O_3(G)$, so it centralizes $O_3(G)$ by Proposition~\ref{h3}, and $h\in O_3(G)$, which is absurd. So $\langle h\rangle\trianglelefteq G$. As $|G|$ is odd and $\mathrm{Aut}(C_5)\cong C_4$, $G=C_G(h)$, and $G=\langle h\rangle\times P$ for a Sylow $3$-subgroup $P$.
+
+$P$ preserves $\pi_0$. Let $P_0$ be the kernel of this action. As in the proof of Lemma~\ref{h3geo}, every non-identity element of $P_0$ has fixed set exactly $\pi_0$, so $P_0$ acts semiregularly on the $330$ points outside $\pi_0$, and $|P_0|\le3$. If $P_0=\langle t\rangle\ne1$, then $g=th$ has order $15$, with $\langle g^3\rangle=\langle h\rangle$ and $\langle g^5\rangle=\langle t\rangle$, so $\mathrm{Fix}(g^5)=\mathrm{Fix}(t)=\pi_0=\mathrm{Fix}(g^3)$, contrary to Proposition~\ref{prop:15A}. So $P$ embeds in $\mathrm{Aut}\,\pi_0=PGL(3,3)$, of order $2^4\cdot3^3\cdot13$.
+
+An element $t\in P$ of order $3$ acts on $\pi_0$ as an elation, with $4$ fixed points, or with a single Jordan block, with one fixed point. Since $h$ permutes the fixed points of $t$ outside $\pi_0$ in orbits of length $5$, $|\mathrm{Fix}(t)|\equiv4$ or $1\pmod5$. By Lemma~\ref{coll}, $|\mathrm{Fix}(t)|\in\{1,7,13,19\}$; here the exclusion of even values, which rests on Hughes' condition \cite{HugTAMS}, is needed, since otherwise $|\mathrm{Fix}(t)|\in\{4,16\}$ would remain. This gives $|\mathrm{Fix}(t)|=19$ (an elation, whose axis contains the $4$ fixed points of $\pi_0$ and whose centre is the common point of the $4$ fixed lines of $\pi_0$) or $|\mathrm{Fix}(t)|=1$. The statement $G=\langle h\rangle\times P$ with $|P|\le27$ does not use \cite{HugTAMS}.
+\end{proof}
+
+\begin{lemma}\label{tarry}
+A projective plane of order $18$ has no collineation group $E\cong C_3^2$ consisting of elations with a common centre $Q$ and four distinct axes, and dually none consisting of elations with a common axis and four distinct centres. Consequently, in Theorem~\ref{m5}, $P$ is not of order $27$, and if $|P|=9$ then $P$ is one of the two subgroups of order $9$ of a Sylow $3$-subgroup $U$ of $PGL(3,3)$ that contain elements with one fixed point.
+\end{lemma}
+\begin{proof}
+Let $E_1,\dots,E_4$ be the subgroups of order $3$ of $E$, with axes $L_1,\dots,L_4$ through $Q$. A non-identity elation with centre $Q$ fixes no line outside the pencil of $Q$, so $E$ acts semiregularly on the $324$ lines not through $Q$, with $36$ orbits. For $i\ne k$, $E/E_i$ acts semiregularly on $L_i\setminus\{Q\}$ (an element outside $E_i$ fixes only the points of its own axis, which meets $L_i$ in $Q$), so $L_i\setminus\{Q\}$ splits into $6$ orbits of length $3$. Map a line $m\not\ni Q$ to the pair of $E$-orbits of $m\cap L_i$ and $m\cap L_k$. For a pair of orbits $(O,O')$, the $9$ pairs $(X,Y)\in O\times O'$ are permuted regularly by $E=E_i\times E_k$ ($E_i$ fixes $X$ and moves $Y$ freely, and vice versa), and each determines the line $XY$; so exactly one line orbit maps to $(O,O')$. Hence the $36$ line orbits, labelled by the orbits of their intersections with $L_1,\dots,L_4$, form an orthogonal array $OA(36,4,6,2)$, i.e.\ a pair of orthogonal Latin squares of order $6$, contradicting Tarry's theorem. The dual statement follows by duality.
+
+For the consequence: $P$ is conjugate into $U$, which is extraspecial of order $27$ and exponent $3$, with centre generated by a transvection $z$. Each of the four subgroups of order $9$ of $U$ contains $z$. In coordinates where $U$ is upper unitriangular, they are $\{x\mapsto x+(ax_2+bx_3)e_1\}$ (elations with centre $\langle e_1\rangle$ and four axes), $\{x\mapsto x+x_3(be_1+ce_2)\}$ (elations with axis $x_3=0$ and four centres), and two subgroups whose elements outside $\langle z\rangle$ have a single Jordan block. By Theorem~\ref{m5} the elations of $\pi_0$ in $P$ are elations of $\Pi$ with the same centre and axis, so the first two subgroups, and hence $U$ itself, are excluded by the first statement. (A positive control: for $PG(2,9)$ the same construction yields an $OA(9,4,3,2)$.)
+\end{proof}
+
+\begin{proposition}\label{c5mix}
+$\Pi$ admits no collineation group $G=\langle h\rangle\times\langle z,j\rangle\cong C_5\times C_3^2$ in which $z$ is an elation and the other elements of order $3$ fix exactly one point (computer). Consequently, if $5$ divides $|\mathrm{Aut}\,\Pi|$, then $\mathrm{Aut}\,\Pi\cong C_5$ or $C_{15}$.
+\end{proposition}
+\begin{proof}[Sketch]
+By Theorem~\ref{m5}, $z$ is a $(Q,\ell)$-elation with $Q,\ell$ in $\pi_0=\mathrm{Fix}(h)$, and every element of $G$ of order $3$ outside $\langle z\rangle$ fixes only $Q$ and $\ell$. We use the net of $z$-orbits of the case of an elation of order $3$ in $C_{15}$ (the row model used there for $C_{15}$), and impose invariance under $j$. The group $H=\langle h,j\rangle\cong C_{15}$ acts regularly on the $15$ lines through $Q$ outside $\pi_0$ and freely on the net points and blocks outside $\pi_0$; $j$ permutes cyclically the three $z$-orbits of $\pi_0$-points on each of the relevant lines. With labels $g=h^aj^c$ the rows of the net become: one row of a fixed point of $\pi_0$, one row of a regular $H$-orbit of points $M$, and six rows $T_0,\dots,T_5$ of regular $H$-orbits, and the condition is that two point classes share $0$ or $3$ blocks according as they lie on the same line through $Q$ or not. After normalizations ($\sigma_0=0$, the choice of base blocks and the ordering of the free rows) the possible rows for the fixed point and $M$ number $154{,}080$; for each of them no compatible six rows $T_w$ exist.
+
+Computation: the $154{,}080$ rows were enumerated by three independent programs (equal sets). The search for the rows $T_w$ was done by two independent programs over $72$ classes under the remaining symmetries (no solutions), and by a third, independently written program for all $154{,}080$ rows without the class reduction (no solutions); the class reduction itself was also implemented twice. As a positive control, $PG(2,9)$ with $h$ a Frobenius collineation of order $2$ and $z=I+E_{13}$, $j=I+E_{12}+E_{23}$ has the same configuration; all programs find the same $252$ solutions there, which contain all $1{,}296$ readings of the actual net. For $p=3,4$ the programs agree as well. There are no LRAT certificates for this computation.
+\end{proof}
+
+\section{Elations and a parity condition}
+\begin{lemma}\label{hadel}
+Let $\Pi$ be a projective plane of order $n\equiv2\pmod4$, $n>2$. Then no group of elations with a common centre $Q$ and a common axis $L$ has order $n/2$. In particular, for $n=18$ every group of $(Q,L)$-elations has order $1$ or $3$.
+\end{lemma}
+\begin{proof}
+Let $E$ be such a group, $|E|=n/2$. For a line $m\ni Q$, $m\ne L$, $E$ acts semiregularly on the $n$ points of $m\setminus\{Q\}$, with two orbits $P_m^1,P_m^2$. For $X\in L\setminus\{Q\}$, $E$ acts semiregularly on the $n$ lines through $X$ other than $L$, with two orbits $\Lambda_X^1,\Lambda_X^2$. The map $\lambda\mapsto\lambda\cap m$ from these lines to $m\setminus\{Q\}$ is an $E$-equivariant bijection, so $\Lambda_X^1$ is mapped onto $P_m^{i}$ for one $i$; put $v_X(m)=+1$ if $i=1$ and $-1$ otherwise. This gives $n$ vectors $v_X\in\{\pm1\}^n$, indexed by the lines $m\ni Q$ other than $L$.
+
+Let $X\ne Y$ in $L\setminus\{Q\}$ and $\lambda\in\Lambda_X^1$. Each point $p\in\lambda\setminus\{X\}$ lies on exactly one line $m=Qp\ne L$, and $p\in P_m^{v_X(m)}$; the line $Yp$ lies in $\Lambda_Y^1$ if and only if $v_Y(m)=v_X(m)$. The $n/2$ lines of $\Lambda_Y^1$ meet $\lambda$ in $n/2$ distinct points of $\lambda\setminus\{X\}$, and every such point arises from exactly one line through $Y$. Hence $v_X$ and $v_Y$ agree in exactly $n/2$ coordinates, i.e.\ $v_X\cdot v_Y=0$. So the $v_X$ are the rows of a Hadamard matrix of order $n$, which forces $4\mid n$, a contradiction. For $n=18$, a group of $(Q,L)$-elations has order dividing $18$ (it is semiregular on $m\setminus\{Q\}$) and odd, so its order is $1$, $3$ or $9$, and $9$ is excluded.
+\end{proof}
+For a $(Q,L)$-transitive plane ($|E|=n$) the analogous conclusion is known: projecting to a quotient of order $2$ gives an $(n,2,n,n/2)$ relative difference set, hence a Hadamard matrix (Ganley 1976; Jungnickel, Graphs Combin.\ 3 (1987); Arasu--Jungnickel--Ma--Pott 1995). The version above, for a group of order $n/2$ and without using a subgroup of index $2$, we did not find in the literature. The construction does give Hadamard matrices of orders $4,8,16$ from the elation groups of order $q/2$ in $PG(2,q)$, $q=4,8,16$.
+
+\begin{corollary}\label{elgroup}
+In a projective plane of order $18$, for every point $Q$ the elations with centre $Q$ (together with the identity) form a group of order $1$ or $3$, and all of them have the same axis. Dually, the elations with a given axis form a group of order $1$ or $3$ with a common centre.
+\end{corollary}
+\begin{proof}
+Let $E(Q)$ be the group of elations with centre $Q$. A non-identity element fixes no line outside the pencil of $Q$, so $E(Q)$ acts semiregularly on the $324$ lines not through $Q$ and $|E(Q)|$ divides $324=4\cdot81$; as $|\mathrm{Aut}\,\Pi|$ is odd (Lemma~\ref{coll}), $E(Q)$ is a $3$-group. Suppose $a,b\in E(Q)$ have different axes, and let $z$ be an element of order $3$ in the centre of the $3$-group $\langle a,b\rangle$. Its axis differs from that of $a$ or of $b$, say of $a$; let $a'$ be the power of $a$ of order $3$, which has the same centre and axis as $a$. Then $z\notin\langle a'\rangle$ and $\langle a',z\rangle\cong C_3^2$ consists of elations with centre $Q$. Its four subgroups of order $3$ have pairwise different axes, since two of them with the same axis $L$ would generate a group fixing $L$ pointwise. This contradicts Lemma~\ref{tarry}. So all elations with centre $Q$ have a common axis $L$, and the group of $(Q,L)$-elations has order $1$ or $3$ by Lemma~\ref{hadel}. The dual statement follows by duality.
+\end{proof}
+
+
+\begin{lemma}\label{par9}
+Let $g$ be a collineation of $\Pi$ of order $3^e$, $e\ge1$, and let $s$ be the number of point orbits of $\langle g\rangle$ whose stabilizer is contained in $\langle g^3\rangle$. Then $s$ is even.
+\end{lemma}
+\begin{proof}
+This is Hughes' argument for a character of order $3$. Let $\chi$ be the character of $\langle g\rangle$ with $\chi(g)=\omega$, $\omega=e^{2\pi i/3}$, so $\ker\chi=\langle g^3\rangle$. For a point orbit $O$ with representative $x_O$ put $e_O=\sum_{h\in\langle g\rangle}\chi(h)^{-1}\,h x_O$ in the complex permutation module; $e_O\ne0$ exactly when the stabilizer of $x_O$ lies in $\ker\chi$, and these $s$ vectors form an orthogonal basis of the $\chi$-isotypic component of the point module, and similarly for lines. The incidence map $N$ sends $e_O$ to $\sum_L c_{LO}e_L$ with $c_{LO}\in\mathbb Z[\omega]$, and since $N^\top N=18I+J$ and $J$ vanishes on the $\chi$-component, $C^*D_LC=18D_P$, where $D_P,D_L$ are the diagonal Gram matrices of the bases. For a cyclic group the point and line orbits with a given stabilizer are equinumerous, so $\det D_P=\det D_L$ and $|\det C|^2=18^s$. As $2$ is inert in $\mathbb Z[\omega]$, the norm $|\det C|^2$ has even $2$-adic valuation, so $s$ is even.
+\end{proof}
+The method is Hughes' (\cite{Hug57}; see also Moorhouse's notes on incidence geometry, \S16); it can also be derived from coding theory: by Huffman \cite{Huf82} the subcode of the extended binary code fixed by $\langle g^3\rangle$ projects to a binary self-dual code on the $\langle g^3\rangle$-orbits, on which $g$ acts with exactly the orbits counted here as $3$-cycles, and Yorgov's theorem \cite{Yor83} ( $2$ is a primitive root mod $3$) makes their number even; see also Bouyuklieva, Russeva and Yankov \cite{BRY05} for automorphisms of order $p^2$. It is not implied by the rational determinant condition (the product of the point and line orbit lengths times $n^{w-1}$ is a square): for the element $a$ in the proof of Theorem~\ref{noab81} that condition holds, while Lemma~\ref{par9} fails. For $e=1$ this is the familiar statement that an element of order $3$ has an odd number of fixed points (Lemma~\ref{coll}). In $PG(2,8)$ ($v_2(8)$ odd) all elements of order $3$ and $9$ satisfy the conclusion, while $PG(2,4)$ has elements of order $3$ that violate it ($P\Gamma L(3,4)$ has no elements of order $9$).
+
+\section{The Sylow $3$-subgroup}
+\begin{theorem}\label{noab81}
+$\Pi$ admits no abelian collineation group of order $81$. Consequently every $3$-subgroup of $\mathrm{Aut}\,\Pi$ has order at most $3^6$.
+\end{theorem}
+\begin{proof}
+Let $E$ be abelian of order $81$. Every element $g$ of order $3$ in $E$ is of flag type: if $\mathrm{Fix}(g)$ were a subplane $\pi$ (of order $2$ or $3$), $E$ would preserve $\pi$, the kernel of its action on $\pi$ would act semiregularly off $\pi$ and hence be $\langle g\rangle$, and the abelian group $E/\langle g\rangle$ of order $27$ would embed in $\mathrm{Aut}(\pi)$, which is impossible since a Sylow $3$-subgroup of $PGL(3,3)$ is non-abelian of order $27$ and $9\nmid|GL(3,2)|$. So $g$ is of flag type, with centre $Q_g$ and axis $\ell_g$ fixed by $E$, and $\mathrm{Fix}(h)\subseteq\ell_h$. So $Q_g\in\ell_h$ for all $g,h$ of order $3$; if two centres differ, all axes coincide. Dualizing if necessary, all $Q_g$ equal one point $Q$. Every non-identity element of $E$ has a power of order $3$, whose fixed lines pass through $Q$; so $E$ acts semiregularly on the $324$ lines not through $Q$.
+
+Fix an axis $M=\ell_g$. For $X\in M\setminus\{Q\}$ the stabilizer $E_X$ acts semiregularly on the $18$ lines through $X$ other than $M$, so $|E_X|\le9$, while the orbit of $X$ lies in the $18$ points of $M\setminus\{Q\}$, so $|E_X|\ge9$. Hence $M\setminus\{Q\}$ is the union of two orbits $O_1,O_2$ of length $9$, with stabilizers $A_1,A_2$ of order $9$. Let $B\le A_1$ have order $3$. Its fixed points lie on $\ell_B$ and include $Q$ and $O_1$, so $\ell_B=M$; the set $\mathrm{Fix}(B)\setminus\{Q\}\subseteq M\setminus\{Q\}$ is $E$-invariant, so $|\mathrm{Fix}(B)|\in\{10,19\}$, and Lemma~\ref{coll} gives $19$. So $B$ fixes $M$ pointwise and all lines through $Q$: it is a group of $(Q,M)$-elations.
+
+If $A_1$ has two subgroups of order $3$, then $A_1\cong C_3^2$ is a group of order $9$ of $(Q,M)$-elations, contrary to Lemma~\ref{hadel}. Otherwise $A_1=\langle a\rangle$ is cyclic and $\langle a^3\rangle$ consists of $(Q,M)$-elations. If $a\in A_2$, then $\langle a\rangle$ fixes $M$ pointwise and consists of perspectivities with axis $M$; homologies have order dividing $17$, so $a$ is an elation, with the centre $Q$ of $a^3$, and $\langle a\rangle$ is a group of order $9$ of $(Q,M)$-elations, again contrary to Lemma~\ref{hadel}. So $a\notin A_2$, while $a^3\in A_2$. Every non-identity power of $a$ fixes only points of $M$, so the $324$ points off $M$ form $36$ orbits of length $9$ under $\langle a\rangle$. On $M$, $a$ fixes $Q$ and $O_1$, and acts on $O_2$ through $\langle a\rangle A_2/A_2$ of order $3$, which is semiregular on $O_2$; this gives $3$ orbits of length $3$. So $s=36+3=39$ is odd, contrary to Lemma~\ref{par9}.
+
+For the consequence, a group of order $3^m$ has an abelian subgroup of order $3^k$ with $k(k+1)/2\ge m$; with $k\le3$ this gives $m\le6$.
+\end{proof}
+This argument does not use Tarry's theorem; it uses Lemma~\ref{coll} (including the exclusion of even fixed-point numbers), Bruck's bound, Lemma~\ref{hadel} and Lemma~\ref{par9}. Lemma~\ref{hadel} is needed: for $E\cong C_9\times C_9$ containing a group $K\cong C_3^2$ of $(Q,M)$-elations, an element $a$ of order $9$ outside $K$ has $s=42$, so Lemma~\ref{par9} alone does not suffice.
+
+\begin{theorem}\label{s35}
+Every $3$-subgroup of $\mathrm{Aut}\,\Pi$ has order at most $3^5$.
+\end{theorem}
+\begin{proof}
+Let $P$ be a $3$-group of collineations and $z\in Z(P)$ of order $3$.
+
+\emph{Subplane type.} If $\pi_0=\mathrm{Fix}(z)$ is a subplane, $P$ preserves $\pi_0$; the kernel of the action on $\pi_0$ acts semiregularly on the $330$ points off $\pi_0$ (a non-identity element of it has a power of order $3$ with fixed set exactly $\pi_0$, by Bruck), so it has order $\le3$, and the image lies in a Sylow $3$-subgroup of $PGL(3,3)$ or $PGL(3,2)$. So $|P|\le81$.
+
+\emph{Flag type.} Otherwise $P$ fixes the centre $Q$ and axis $\ell$ of $z$. The kernel $K$ of the action of $P$ on $\ell\setminus\{Q\}$ fixes $\ell$ pointwise and consists of perspectivities with axis $\ell$; homologies have order dividing $17$, so $K$ consists of elations with axis $\ell$ and $|K|\le3$ by Corollary~\ref{elgroup} (dual form, using Lemma~\ref{hadel}). The group $\bar P=P/K$ acts faithfully on the $18$ points of $\ell\setminus\{Q\}$, so after renumbering it lies in the Sylow $3$-subgroup $W\times W$ of $S_{18}$, $W=C_3\wr C_3$ acting on two blocks of $9$ points.
+
+\emph{Elements of order $3$ of $\bar P$.} Let $\bar g$ have order $3$, with a lift $g$ of order $3$ or $9$. If $g$ has order $3$ and is of subplane type, $\ell$ is a line of the subplane and $\bar g$ has $3$ fixed points on $\ell\setminus\{Q\}$. If $g$ is of flag type with $k$ fixed points, then $Q_g\in\ell$ and $Q\in\ell_g$; if $\ell=\ell_g$, $\bar g$ has $k-1\in\{0,6,12\}$ fixed points ($k=19$ would give $\bar g=1$), and otherwise only $Q$ is fixed on $\ell$. If $g$ has order $9$ with $g^3\in K$, then $\mathrm{Fix}(g)\subseteq\ell$, the $324$ points off $\ell$ form $36$ orbits of length $9$ and $\ell\setminus\mathrm{Fix}(g)$ forms $(19-f)/3$ orbits of length $3$, where $f=|\mathrm{Fix}(g)|$; by Lemma~\ref{par9}, $(19-f)/3$ is even, so $f\in\{1,7,13\}$. Hence $\bar g$ has $0$, $3$, $6$ or $12$ fixed points, i.e.\ $6$, $5$, $4$ or $2$ three-cycles; never $3$.
+
+\emph{Cubes of elements of order $9$ of $\bar P$.} Let $\bar g$ have order $9$ and lift $g$. If $g$ has order $9$, put $h=g^3$; off $\mathrm{Fix}(h)$ the stabilizers in $\langle g\rangle$ are trivial, so $9\mid343-|\mathrm{Fix}(h)|$, which excludes the subplane type ($330$) and $k\in\{7,13\}$. So $h$ fixes only $Q$, or $h$ is an elation not in $K$, whose axis meets $\ell$ only in $Q$; in both cases $\bar g^3$ has no fixed point on $\ell\setminus\{Q\}$. If $g$ has order $27$ (so $g^9\in K$), then $\mathrm{Fix}(g^3)\subseteq\ell$ is a union of $\langle g\rangle$-orbits of length $1$ and $3$, so $|\mathrm{Fix}(g^3)|=19-9t$ with $t$ the number of orbits of length $9$ on $\ell$; the parity argument above gives $|\mathrm{Fix}(g^3)|\equiv1\pmod6$ and $\ne19$, so $t=2$ and again $\bar g^3$ has no fixed point on $\ell\setminus\{Q\}$.
+
+\emph{Counting.} Let $K_1=\bar P\cap(W\times1)$, the elements fixing the second block pointwise. Such an element has at most $3$ three-cycles, so it has order $3$ (an element of order $9$ would have a cube with fixed points) and exactly $2$ three-cycles. In $W$ the elements of order $3$ with exactly two $3$-cycles are the base vectors of weight $2$ in $\mathbb F_3^3$ (an element with non-trivial top component has no fixed points). So $K_1$ is a subspace of $\mathbb F_3^3$ all of whose non-zero vectors have weight $2$. A $2$-dimensional subspace $\{x:a\cdot x=0\}$ contains a vector of weight $1$ if some $a_i=0$, and the vector $(a_1^{-1},a_2^{-1},a_3^{-1})$ of weight $3$ otherwise; so $|K_1|\le3$. As $K_1$ is the kernel of the projection of $\bar P$ to the second factor, $|\bar P|\le3\cdot3^4=3^5$, and by the same argument $K_2=\bar P\cap(1\times W)$, the kernel of the projection to the first factor, has order at most $3$; so equality forces $|K_1|=3$ and $\bar P$ to project onto $W$ in the first factor. Then the projection of $K_1$ is a normal subgroup of order $3$ of $W$, hence $Z(W)=\langle(1,1,1)\rangle$, which has $3$ three-cycles, a contradiction. So $|\bar P|\le3^4$ and $|P|\le3^5$.
+\end{proof}
+The subgroups of $W\times W$ satisfying the constraints on elements of order $3$ and $9$ were also enumerated by computer (three independent programs); the largest have order $81$. Up to conjugacy in $W\times W$ the admissible subgroups number $40$, $349$, $151$ and $4$ in orders $3$, $9$, $27$ and $81$. In each of the $4$ classes of order $81$ no element has exactly $3$ fixed points, exactly $6$ elements have $12$ fixed points and exactly $12$ elements have $6$ fixed points.
+
+\begin{lemma}\label{types}
+Let $P$ be a $3$-group of collineations with a central $(Q,\ell)$-elation $z$, $K=\langle z\rangle$, $A=\ell\setminus\{Q\}$ and $B$ the set of lines $\ne\ell$ through $Q$. Then $K$ is the kernel of $P$ on $A$ and on $B$, and the only elations in $P$ are the elements of $K$. For $\bar g\in\bar P=P/K$ let $f_A(\bar g)$, $f_B(\bar g)$ be its numbers of fixed points on $A$ and $B$. For $g\in P\setminus K$ the number $\phi(g)$ of fixed points of $g$ off $\ell$ depends only on $\bar g$: $\phi=9$ if $\bar g$ has order $3$ and $f_A=3$; $\phi=f_B(\bar g)$ if $\bar g$ has order $3$ and $f_A=0$; $\phi=0$ otherwise.
+\end{lemma}
+\begin{proof}
+An element fixing every point of $A$ (or every line of $B$) is a perspectivity with axis $\ell$ (centre $Q$); homologies have order dividing $17$, so it is an elation, and by Corollary~\ref{elgroup} and Lemma~\ref{hadel} these elations form $K$. If $g\notin K$ is an elation with centre $Q_g$ and axis $\ell_g\ne\ell$, then $g$ fixes $\ell$ and $Q$, so $Q_g\in\ell$ and $Q\in\ell_g$, hence $Q_g=Q$, and Corollary~\ref{elgroup} gives $\ell_g=\ell$, a contradiction.
+Let $\bar g$ have order $3$ and $g$ a lift. If $g$ has order $3$ and is of subplane type, $Q,\ell$ lie in $\mathrm{Fix}(g)$, so $f_A=3$ and $\phi=9$. If $g$ is of flag type with $k$ fixed points, then $Q_g\in\ell$ and $Q\in\ell_g$; if $\ell_g=\ell$, then $f_A=k-1$ and $\phi=0$; otherwise $Q_g=Q$, $f_A=0$, and the $k-1$ fixed points other than $Q$ lie off $\ell$, while the fixed lines other than $\ell$ through $Q=Q_g$ number $k-1$, so $\phi=k-1=f_B$. If $g$ has order $9$ with $g^3\in K$, then $\mathrm{Fix}(g)\subseteq\ell$, $\phi=0$, and $g$ fixes as many lines as points, so $f_A=f_B$; moreover $|\mathrm{Fix}(g)|\in\{1,7,13\}$ by Lemma~\ref{par9} (as in the proof of Theorem~\ref{s35}), so $f_A\in\{0,6,12\}$ and the case $f_A=3$ does not arise here. If $\bar g$ has order $9$, then either $g^9\ne1$ and $\mathrm{Fix}(g)\subseteq\mathrm{Fix}(g^9)=\ell$, or $h=g^3\notin K$ has order $3$, $9\mid343-|\mathrm{Fix}(h)|$, and $h$ fixes only $Q$ (it is not an elation); in both cases $\phi=0$. In each case the formula only involves $f_A$, $f_B$ and the order of $\bar g$.
+\end{proof}
+
+\begin{theorem}\label{s34}
+Every $3$-subgroup of $\mathrm{Aut}\,\Pi$ has order at most $3^4$.
+\end{theorem}
+\begin{proof}
+Suppose $|P|=3^5$. By the proof of Theorem~\ref{s35} we are in the flag case, the kernel $K$ of $P$ on $\ell\setminus\{Q\}$ has order $3$ and $|P/K|=81$; $K$ is normal of order $3$ in a $3$-group, hence central, and is generated by an elation $z'$ with axis $\ell$ and some centre $C\in\ell$. Apply the proof of Theorem~\ref{s35} to the central element $z'$ (of flag type with $19$ fixed points) instead of $z$: the kernel of $P$ on $\ell\setminus\{C\}$ consists of elations with axis $\ell$, so it is again $K$, and $|P/K|=81$. Renaming $C$ as $Q$, Lemma~\ref{types} applies, and the images of $\bar P$ in $\mathrm{Sym}(A)$ and (dually) in $\mathrm{Sym}(B)$ are admissible of order $81$. By the enumeration, no element of $\bar P$ has $f_A=3$, at most $12$ elements have $f_B=6$ and at most $6$ have $f_B=12$. By Burnside's lemma the number of $P$-orbits on the $324$ points off $\ell$ is $(324+3\Sigma)/243$, where $\Sigma=\sum_{\bar g\ne1}\phi(\bar g)=6b+12c$, with $b$ and $c$ the numbers of $\bar g$ with $(f_A,f_B)=(0,6)$ and $(0,12)$ (elations fix no point off $\ell$). Since $\bar g$ and $\bar g^{-1}\ne\bar g$ have the same values, $b$ and $c$ are even, so $12\mid\Sigma$, and $\Sigma\le6\cdot12+12\cdot6=144$. Integrality requires $\Sigma\equiv54\pmod{81}$, i.e.\ $\Sigma\in\{54,135\}$, neither divisible by $12$.
+\end{proof}
+This uses the computer enumeration only through the counts of fixed points in the four admissible classes of order $81$ (three independent programs). A direct check over the $5184$ identifications of the images on $A$ and on $B$ confirms that none is compatible with the Burnside condition. If $|P|=81$ and every central element of order $3$ is of subplane type, one gets a contradiction by hand. Let $z\in Z(P)$ with $\pi_0=\mathrm{Fix}(z)$; then $P/\langle z\rangle$ is isomorphic to the Sylow $3$-subgroup $U$ of $PGL(3,3)$. Let $H$ be the preimage of $Z(U)$. An element of $H\setminus\langle z\rangle$ of order $9$ would make the $330$ points off $\pi_0$ regular orbits of length $9$, so $H\cong C_3^2$. If $Z(P)=\langle z\rangle$, an element $t\in H\setminus\langle z\rangle$ is conjugate to $tz$ and $tz^2$, so the six elements of $H\setminus\langle z\rangle$ have the same number $k$ of fixed points, and Burnside's lemma for $H$ gives $9\mid343+2\cdot13+6k$, i.e.\ $3\mid k$, contrary to Lemma~\ref{coll}. So $Z(P)=H$, all its non-identity elements are of subplane type, and Burnside's lemma gives $9\mid343+8\cdot13=447$, which is false; the flag cases of order $81$ remain open, and one of them needs an element of order $9$ whose cube fixes only $Q$.
+
+\section{Elements of order $9$ and $27$}\label{sec9}
+\begin{lemma}\label{cosets9}
+Let $g$ be a collineation of order $9$ of a projective plane, $O$ a point orbit of $\langle g\rangle$ of length $9$, and $\lambda$ a line with $g^k\lambda\ne\lambda$ for all $k\not\equiv0\pmod 3$. Then $\lambda$ does not meet all three $\langle g^3\rangle$-orbits contained in $O$.
+\end{lemma}
+\begin{proof}
+Suppose $x_u=g^{e_u}x\in\lambda$ $(u=0,1,2)$ with $e_u\equiv u\pmod 3$, $x\in O$. Put $d_u=e_{u+1}-e_u\in\mathbb Z/9$ (indices mod $3$). Then $d_u\equiv1\pmod3$ and $d_0+d_1+d_2=0$. The line $g^{d_u}\lambda\ne\lambda$ contains $g^{d_u}x_u=x_{u+1}$. If $d_u=d_{u'}$ for $u\ne u'$, then $g^{d_u}\lambda$ contains the two distinct points $x_{u+1},x_{u'+1}$ of $\lambda$, so $g^{d_u}\lambda=\lambda$, a contradiction. Hence $\{d_0,d_1,d_2\}=\{1,4,7\}$, whose sum is $12\not\equiv0\pmod 9$.
+\end{proof}
+
+\begin{corollary}\label{yle2}
+Let $g$ have order $9$, $h=g^3$ a $(Q,\ell)$-elation, $T$ a $\langle g\rangle$-orbit of length $3$ on $\ell$, $M=\{m,gm,g^2m\}$ an orbit of length $3$ of lines through $Q$, and $R$ a point orbit (of length $9$) on the lines of $M$. Then a line $\lambda\ne\ell$ through a point $p\in T$ meets $R$ in at most $2$ points.
+\end{corollary}
+\begin{proof}
+$h$ fixes every line through $Q$ and acts semiregularly off $\ell$, so the three $\langle h\rangle$-orbits in $R$ are $R\cap m$, $R\cap gm$, $R\cap g^2m$, and $\lambda$ meets each line of $M$ once. If $g^k\lambda=\lambda$ with $3\nmid k$, then $g^k$ fixes $\lambda\cap\ell=p$, which is false. Apply Lemma~\ref{cosets9}.
+\end{proof}
+
+\begin{proposition}\label{ord9f13}
+Let $g$ be a collineation of order $9$ such that $h=g^3$ is a $(Q,\ell)$-elation. Then $|\mathrm{Fix}(g)|\ne13$.
+\end{proposition}
+\begin{proof}
+Since $g$ commutes with $h$, it fixes $Q$ and $\ell$; fixed points of $g$ lie on $\ell$ and fixed lines of $g$ pass through $Q$. Suppose $|\mathrm{Fix}(g)|=13$; then $g$ also fixes $13$ lines.
+
+\emph{Orbits.} The only subgroup of order $3$ of $\langle g\rangle$ is $\langle h\rangle$, which fixes no point off $\ell$ and no line not through $Q$; so these points and lines lie in $\langle g\rangle$-orbits of length $9$. On $\ell$ the orbits have length $1$ or $3$, so $\ell\setminus\{Q\}$ consists of $12$ fixed points and two orbits of length $3$; let $T$ be one of them. Dually the lines through $Q$ other than $\ell$ are $12$ fixed lines $m_1,\dots,m_{12}$ and two orbits $M,M'$ of length $3$. Each $m_i\setminus\{Q\}$ is the union of two orbits $P_i^{+},P_i^{-}$ of length $9$; the $54$ points $\ne Q$ on the lines of $M$ form six orbits $R_1,\dots,R_6$, and those on the lines of $M'$ six orbits $R_7,\dots,R_{12}$.
+
+\emph{Data.} The $54$ lines $\ne\ell$ through the points of $T$ form six orbits $S_1,\dots,S_6$ of length $9$, each containing $3$ lines through each point of $T$. A line $\lambda\in S_r$ meets $m_i$ in a point of $P_i^{t_r(i)}$, $t_r(i)\in\{\pm1\}$, and meets $R_j$ in $y_r(j)$ points; both are independent of $\lambda\in S_r$. Counting the $19$ points of $\lambda$ gives $\sum_{j\le6}y_r(j)=\sum_{j>6}y_r(j)=3$. A point of $R_j$ lies on $y_s(j)$ lines of $S_s$; a point of $P_i^{\varepsilon}$ lies on one line of $S_s$ if $\varepsilon=t_s(i)$ and on none otherwise; a point of $T$ lies on $3$ lines of $S_s$.
+
+\emph{Count.} Fix $\lambda\in S_r$ and count pairs (point of $\lambda$, line of $S_r$ through it). The line $\lambda$ is counted at each of its $19$ points and every other line of $S_r$ meets $\lambda$ once, so the count is $27$; on the other hand it is $3+\sum_jy_r(j)^2+12$. Hence $\sum_jy_r(j)^2=12$. By Corollary~\ref{yle2}, $y_r(j)\le2$, so each block of $y_r$ (sum $3$) has square sum $3$ or $5$, and $\sum_jy_r(j)^2\le10$, a contradiction.
+\end{proof}
+This uses only orbit counting; Lemma~\ref{par9}, Lemma~\ref{hadel} and Tarry's theorem are not needed. An earlier, longer proof (without Corollary~\ref{yle2}, using the relations $t_r\cdot t_s=-2\,y_r\cdot y_s$ between the sign vectors on the fixed lines, a mod-$4$ parity argument and a case analysis) and a computer check of it (none of the $594{,}800$ admissible matrices $(y_r)$ survives) give the same conclusion; Lemma~\ref{cosets9} was also checked in $PG(2,8)$. The remaining elements of order $9$ (with $g^3$ an elation and $|\mathrm{Fix}(g)|\in\{1,7\}$, or $g^3$ not an elation) are not settled here.
+
+\begin{proposition}\label{ord27}
+Let $g$ be a collineation of order $27$. Then $h=g^9$ is a $(Q,\ell)$-elation, $g^3$ fixes exactly one point (namely $Q$) and one line (namely $\ell$), and $\ell\setminus\{Q\}$ is the union of two $\langle g\rangle$-orbits of length $9$. In particular $g^3$ is an element of order $9$ whose cube is an elation and which has exactly one fixed point; so if no such element of order $9$ exists, there is no collineation of order $27$.
+\end{proposition}
+\begin{proof}
+The subgroups of $\langle g\rangle$ form a chain, so a point not fixed by $h$ lies in an orbit of length $27$, and $|\mathrm{Fix}(h)|\equiv343\equiv19\pmod{27}$. By Lemma~\ref{coll} and Bruck's bound $|\mathrm{Fix}(h)|\le21$, so $|\mathrm{Fix}(h)|=19$ and $h$ is an elation, with centre $Q$ and axis $\ell$, say. As $g$ commutes with $h$, it fixes $Q$ and $\ell$. Put $k=g^3$ and $f=|\mathrm{Fix}(k)|$; then $\mathrm{Fix}(k)\subseteq\ell$. The $\langle g\rangle$-orbits on $\ell\setminus\{Q\}$ have length $1$, $3$ or $9$, and $k$ fixes exactly the points in orbits of length $1$ or $3$, so $f=19-9a$ with $a$ the number of orbits of length $9$, i.e.\ $f\in\{19,10,1\}$. Under $\langle k\rangle$ the $324$ points off $\ell$ form $36$ orbits of length $9$ and $\ell\setminus\mathrm{Fix}(k)$ forms $(19-f)/3$ orbits of length $3$ with stabilizer $\langle h\rangle$; by Lemma~\ref{par9}, $36+(19-f)/3$ is even, so $f\ne10$. If $f=19$, $k$ fixes $\ell$ pointwise and no point off $\ell$, so it is an elation with axis $\ell$ (homologies have order dividing $17$), with the centre $Q$ of $h$, and $\langle k\rangle$ is a group of order $9$ of $(Q,\ell)$-elations, contrary to Lemma~\ref{hadel}. So $f=1$ and $a=2$; $k$ fixes as many lines as points, so only $\ell$.
+\end{proof}
+For this configuration the parity and determinant conditions (Lemma~\ref{par9} for the characters of order $3$, $9$ and $27$, and the rational orbit-matrix condition) are all satisfied; it is excluded by a combinatorial count and a computation.
+
+\begin{lemma}\label{seq27}
+Let $g$ be a collineation of order $27$, with $h=g^9$, $Q$, $\ell$ as in Proposition~\ref{ord27}, let $P_1$ be one of the two $\langle g\rangle$-orbits of length $9$ on $\ell\setminus\{Q\}$, and let $N_1,N_2$ be the two $\langle g\rangle$-orbits (of length $9$) of lines $\ne\ell$ through $Q$. Fix $p\in P_1$ and $m^s\in N_s$, and put $m^s_u=g^um^s$ ($u\in\mathbb Z/9$; well defined since $h$ fixes every line through $Q$). The points $\ne Q$ on the lines of $N_s$ form six $\langle g\rangle$-orbits $R^s_1,\dots,R^s_6$ of length $27$, and the lines $\ne\ell$ through the points of $P_1$ form six orbits $S_1,\dots,S_6$ of length $27$. Each $S_i$ contains exactly three lines through $p$; choose one, $y_i$, and let $v_i(s,u)\in\{1,\dots,6\}$ be the index of the orbit $R^s_r$ containing $y_i\cap m^s_u$. Then:
+\begin{enumerate}
+\item[(a)] for fixed $(s,u)$, the map $i\mapsto v_i(s,u)$ is a bijection;
+\item[(b)] for all $i,s,r$ and $c\in\mathbb Z/3$: $\#\{u\equiv c \pmod 3: v_i(s,u)=r\}\le 2$;
+\item[(c)] for all $i,j$ and $d\in\mathbb Z/9\setminus\{0\}$: $\sum_{s=1,2}\#\{u: v_i(s,u)=v_j(s,u+d)\}=3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every non-trivial subgroup of $\langle g\rangle$ contains $h$, which fixes no point off $\ell$ and no line not through $Q$; so these points and lines lie in regular orbits, while lines of $N_s$ and points of $\ell\setminus\{Q\}$ have stabilizer $\langle h\rangle$. Hence $R^s_r$ meets each $m^s_u$ in one $\langle h\rangle$-orbit $\{z_0,z_1,z_2\}$, and the three lines of $S_i$ through $p$ form the $\langle h\rangle$-orbit $\{y_i,hy_i,h^2y_i\}$.
+
+(a) For fixed $s,u,r$ the lines $pz_t$ are three distinct lines $\ne\ell$ through $p$ permuted cyclically by $h$, so they are the three lines through $p$ of exactly one orbit $S_i$, and $v_i(s,u)=r$ exactly for this $i$.
+
+(b) Put $k=g^3$. The $\langle k\rangle$-orbit $T$ of $p$ has length $3$, the lines $m^s_c,m^s_{c+3},m^s_{c+6}$ form a $\langle k\rangle$-orbit of length $3$, and the points of $R^s_r$ on these lines form a $\langle k\rangle$-orbit $R$ of length $9$. The line $y_i$ meets $R$ exactly in the points $y_i\cap m^s_u$ with $u\equiv c$ and $v_i(s,u)=r$. Apply Corollary~\ref{yle2} to $k$.
+
+(c) Let $e\in\mathbb Z/27$, $e\not\equiv0\pmod 9$. Then $y_i\cap\ell=p\ne g^ep$, so $y_i$ and $g^ey_j$ are distinct and meet in exactly one point, which is off $\ell$ and lies on some $m^s_u$; there $g^ey_j\cap m^s_u=g^e(y_j\cap m^s_{u-e})$ lies in $R^s_{v_j(s,u-e)}$, so $v_i(s,u)=v_j(s,u-e)$. Conversely, if $v_i(s,u)=v_j(s,u-d)=r$ with $d\not\equiv0\pmod 9$, write $y_i\cap m^s_u=g^{u+9t}x$ and $y_j\cap m^s_{u-d}=g^{u-d+9t'}x$ with $x\in R^s_r\cap m^s$; among the three $e\equiv d\pmod 9$ exactly one maps the second point to the first. Summing over these three values of $e$ gives $\sum_s\#\{u:v_i(s,u)=v_j(s,u-d)\}=3$; replace $d$ by $-d$.
+\end{proof}
+
+\begin{theorem}\label{no27}
+$\Pi$ admits no collineation of order $27$ (computer). Hence every element of a $3$-subgroup of $\mathrm{Aut}\,\Pi$ has order $1$, $3$ or $9$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{seq27} it suffices to show that there are no six pairs of sequences $(v_i(1,\cdot),v_i(2,\cdot))\in\{1,\dots,6\}^{9}\times\{1,\dots,6\}^{9}$ satisfying (a)--(c). In fact there are not even four rows that each satisfy (b), satisfy (c) pairwise (including $i=j$) and are pairwise disjoint ($v_i(s,u)\ne v_j(s,u)$ for $i\ne j$). The conditions are invariant under relabelling the orbits on each side, shifts $u\mapsto u+b_s$ on each side, $u\mapsto au$ on both sides for $a\in(\mathbb Z/9)^\times$, and swapping the sides. There are $387{,}949{,}305{,}600$ admissible rows (those satisfying (b) and (c) with $i=j$), in $1247$ orbits. For each orbit representative $x$ the admissible rows disjoint from and compatible with $x$ were listed and the largest pairwise compatible, pairwise disjoint set containing $x$ was determined: it has $3$ rows in every case.
+
+Computation: two independent programs. The first lists, for each representative, the compatible rows whose canonical form is not smaller and searches the compatibility graph for $4$-cliques (none). The second, written without access to the first, uses a different canonical form (via one-sided classes: $1549$ classes, $14{,}880$ orbits under the relabellings and shifts, $1247$ after the remaining symmetries) and lists all compatible rows ($168{,}768$ to $582{,}426$ per representative), finding maximum size $3$. The number of admissible rows was counted by both programs and by a separate vectorized count. Controls: smaller analogues (sequences of length $5$, $6$, $8$ with smaller alphabets) agree with brute force, including cases where the analogue of (a) has solutions; rows found by a CP-SAT model for three rows appear in the lists of the first program. There are no proof certificates.
+\end{proof}
+
+
 
 \begin{thebibliography}{99}
 \bibitem{Bru55} R.\,H. Bruck, Difference sets in a finite group, \emph{Trans.\ Amer.\ Math.\ Soc.} 78 (1955) 464--481.
+\bibitem{BRY05} S. Bouyuklieva, R. Russeva and N. Yankov, On the structure of binary self-dual codes having an automorphism of order a square of an odd prime, \emph{IEEE Trans.\ Inform.\ Theory} 51 (2005) 3678--3686.
+\bibitem{Dem68} P. Dembowski, \emph{Finite Geometries}, Springer, 1968.
 \bibitem{FT63} W. Feit and J.\,G. Thompson, Solvability of groups of odd order, \emph{Pacific J.\ Math.} 13 (1963) 775--1029.
-\bibitem{Gor94} D.\,M. Gordon, The prime power conjecture is true for $n < 2{,}000{,}000$, \emph{Electron.\ J.\ Combin.} 1 (1994) R6.
+\bibitem{Gor94} D.\,M. Gordon, The prime power conjecture is true for $n<2{,}000{,}000$, \emph{Electron.\ J.\ Combin.} 1 (1994) R6.
+\bibitem{HH56} P. Hall and G. Higman, On the $p$-length of $p$-soluble groups and reduction theorems for Burnside's problem, \emph{Proc.\ London Math.\ Soc.\ (3)} 6 (1956) 1--42.
+\bibitem{HP73} D.\,R. Hughes and F.\,C. Piper, \emph{Projective Planes}, Springer, 1973.
+\bibitem{Huf82} W.\,C. Huffman, Automorphisms of codes with applications to extremal doubly even codes of length 48, \emph{IEEE Trans.\ Inform.\ Theory} 28 (1982) 511--521.
 \bibitem{Hug57} D.\,R. Hughes, Generalized incidence matrices over group algebras, \emph{Illinois J.\ Math.} 1 (1957) 545--551.
 \bibitem{HugTAMS} D.\,R. Hughes, Collineations and generalized incidence matrices, \emph{Trans.\ Amer.\ Math.\ Soc.} 86 (1957) 284--296.
-\bibitem{HP73} D.\,R. Hughes and F.\,C. Piper, \emph{Projective Planes}, Springer, 1973.
 \bibitem{JvT} Z. Janko and Tran van Trung, Projective planes of order $12$ do not possess an elation of order $3$, \emph{Studia Sci.\ Math.\ Hungar.} 16 (1981) 115--118.
 \bibitem{K17} Y. Kobayashi, A projective plane of order $18$ admits no collineation of order $17$ (computer-assisted), preprint, \url{https://github.com/yudaikobayashi/finite-projective-plane-order-18}.
 \bibitem{LTS89} C.\,W.\,H. Lam, L. Thiel and S. Swiercz, The non-existence of finite projective planes of order $10$, \emph{Canad.\ J.\ Math.} 41 (1989) 1117--1123.
+\bibitem{SW} Y. Kobayashi, Small words in the binary code of a projective plane of order $18$, preprint, \url{https://github.com/yudaikobayashi/plane18-small-words}.
+\bibitem{Yor83} V.\,Y. Yorgov, Binary self-dual codes with automorphisms of odd order, \emph{Problems Inform.\ Transmission} 19 (1983) 260--270.
 \bibitem{Whi79} S.\,H. Whitesides, Collineations of projective planes of order $10$, I, II, \emph{J.\ Combin.\ Theory Ser.\ A} 26 (1979) 249--277.
 \end{thebibliography}
-
 \end{document}

@@ -1,25 +1,37 @@
-# The order of the collineation group of a projective plane of order 18
+# The collineation group of a projective plane of order 18
 
 > **Status.** Draft preprint, **not peer reviewed**; novelty not verified against the literature.
-> Most derivations were done by AI (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results.
+> Most derivations and all programs were done by AI (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results.
 
-**Main result.** If a projective plane of order 18 exists, every group of collineations has order
-3^a · m with m ∈ {1, 5, 7, 19, 49, 343}.
+**Main result.** If a projective plane Π of order 18 exists, then Aut Π is one of the following:
 
-**Update (2026-12-05).** The plane admits no abelian collineation group of order 81 (by hand: a Hughes-type parity condition for elements of order 9, and the fact that a group of elations with common centre and axis of order n/2 = 9 would give a Hadamard matrix of order 18). So every 3-subgroup of Aut Π has order at most 3^6, and Aut Π is a 3-group, C5, C15, C5 × C3², C7, 7⋊3 or C19; see [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words), Lemma hadel, Theorem noab81 and Corollary autcor. (An intermediate version of this note had a gap, since 9 divides 18; it is now closed.)
+- a 3-group of order at most 3^4 and exponent at most 9;
+- C5 or C15;
+- C7, or C7 ⋊ C3 (whose elements of order 3 fix exactly one point);
+- C19.
 
-**Update (2026-12-04).** The group 19⋊3 is excluded as well (computer-assisted, three independent encodings; Proposition o57 there), so if Π has a collineation σ of order 19 then Aut Π = ⟨σ⟩ ≅ C19.
+In particular every collineation has order 1, 3, 5, 7, 9, 15 or 19.
 
-**Update (2026-12-04).** The case m = 49 is also excluded (computer-assisted, two independent implementations; [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words), Proposition f147), so m ∈ {1, 5, 7, 19}.
+The computer-assisted steps are: no collineation of order 17 ([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)); no collineation group of order 49, no group 19 ⋊ 3, the fixed structure in 7 ⋊ 3, the group C5 × C3², the enumeration used for the bound 3^4, and no collineation of order 27. Each was done with at least two independently written programs; code and data are in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words). Everything else is by hand.
 
-**Update (2026-12-03).** The case m = 343 is excluded for the groups of exponent 7 by a ternary-code argument in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words) (Proposition w7); the remaining groups of order 343 contain a subgroup of order 49 and are excluded by the 2026-12-04 update. (Corrected 2026-12-04: this note earlier said the argument covers all groups of order 343.)
-
-The proof is by hand from known results: Hughes (1957, no collineations of even order for n ≡ 2 mod 4),
-Feit–Thompson, Bruck's subplane bound, Gordon (1994, abelian planar difference sets), and the author's
-computer-assisted exclusion of collineations of order 17
-([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)).
-The paper also excludes one case of a collineation of order 15.
+**Open cases.** Single collineations of order 5, 7 and 19; C15 (two types of its element of order 3); C7 ⋊ C3 (one type); three types of elements of order 9.
 
 - Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`)
+
+## History
+
+- **2026-12-05.** Rewritten as a paper on the whole collineation group (title changed from "The order of the collineation group of a projective plane of order 18"). New: every 3-subgroup has order at most 3^4 and exponent at most 9; no collineation of order 27; Aut Π is C5 or C15 when 5 divides its order.
+- **2026-12-05.** No abelian collineation group of order 81; C5 × P and 7 ⋊ 3 described.
+- **2026-12-04.** 19 ⋊ 3 and groups of order 49 excluded (computer-assisted).
+- **2026-12-03.** Groups of order 343 of exponent 7 excluded.
+- Earlier versions proved |Aut Π| = 3^a · m with m ∈ {1, 5, 7, 19, 49, 343}; that proof is Section 3 of the current paper. Earlier versions are in the git history.
+
+## Related papers on the projective plane of order 18
+
+Each repository holds one paper.
+
+- [finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18): no collineation of order 17 (computer-assisted).
+- [plane-order-18-collineation-groups](https://github.com/yudaikobayashi/plane-order-18-collineation-groups): the structure of the full collineation group.
+- [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words): small words in the binary code of the plane, and the computer searches used by the collineation paper.
 
 License: CC BY 4.0.
